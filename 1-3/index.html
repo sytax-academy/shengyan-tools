@@ -6,7 +6,7 @@
 <meta name="description" content="準備設立有限公司嗎？依七個步驟逐一勾選進度，查看每一步要準備什麼、哪些地方需要再確認。">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light">
-<meta name="tool-version" content="1-3 v1.5.0">
+<meta name="tool-version" content="1-3 v1.5.1">
 <link rel="canonical" href="https://sytaxes.com/tools/1-3/">
 <meta property="og:title" content="有限公司設立互動工具｜聖彥學堂">
 <meta property="og:description" content="準備設立有限公司嗎？依七個步驟逐一勾選進度，查看每一步要準備什麼、哪些地方需要再確認。">
@@ -482,7 +482,7 @@ details.basis[open]>summary::before{content:"\25BC";content:"\25BC" / ""}
         <p class="sy-disclaimer on-dark sy-mt sy-disc">本工具內容僅供參考，個案以主管機關認定為準。</p>
         <div class="side-signature"><a href="https://sytaxes.com/" target="_blank" rel="noopener noreferrer">聖彥學堂｜林彥竹會計師</a><div class="sy-book-row"><a class="sy-sig-book" href="https://sytaxes.com/contact-us/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="預約諮詢（另開新視窗）">預約諮詢<span aria-hidden="true">↗</span></a><a class="sy-all-tools" href="https://sytaxes.com/interactive-tools/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="看全部工具（另開新視窗）">看全部工具<span aria-hidden="true">↗</span></a></div></div>
         <details class="basis"><summary>資料來源與版本說明</summary><p>法規依據擷取日：115/09/24 至 115/09/25｜已核對官方原文，不代表主管機關背書｜個別標示即「實務」「非官方」「官方來源目前不足以確認」等字樣</p></details>
-        <p class="sy-version as-of">版本 <span class="sy-nw">v1.5.0</span>｜除個別標示者外均為已官方查證；法規如有修正，以主管機關公告為準。</p>
+        <p class="sy-version as-of">版本 <span class="sy-nw">v1.5.1</span>｜除個別標示者外均為已官方查證；法規如有修正，以主管機關公告為準。</p>
       </footer>
     </div>
   </main>
@@ -712,7 +712,7 @@ function afterPage(){
   ])+'<div class="links" style="margin-top:12px">'+linkHtml("aoc")+linkHtml("law22")+'</div></section>';
   h+='<section class="card"><h2>開始聘僱員工時</h2><p style="margin-bottom:10px">以下只在<b>開始僱用員工時</b>才需要處理，不是公司設立後自動發生的義務。各制度的門檻與申報時點不同，不能用同一個標準看。</p><div class="warn" style="margin:0 0 12px"><strong>勞保有 5 人門檻；就保、職保沒有人數門檻，僱用 1 人就要辦。</strong>下面各項的申報時點也不相同，請逐項看。</div>'+pointsHtml([
     ["<b>勞工保險</b>：受僱於僱用 5 人以上公司之員工，應參加勞保；未滿 5 人者得參加。投保單位應於員工到職當日列表通知保險人；沒有在到職當日通知的，保險效力從通知的次日才開始。","勞工保險條例第 6、8、11 條",""],
-    ["<b>就業保險</b>：年滿 15 歲以上、65 歲以下之本國籍等受僱勞工，應參加就保，沒有人數門檻。已申報勞保者，自勞保生效之日起取得就保身分；雇主未為員工申報參加勞保者（例如僱用未滿 5 人、未自願加保），仍應於到職當日申報參加就保。","就業保險法第 5 條第 1 項、第 6 條第 1、3 項",""],
+    ["<b>就業保險</b>：年滿 15 歲以上、符合就保法定資格之本國籍等受僱勞工，應參加就保，沒有人數門檻。115 年 12 月 31 日以前並有 65 歲之年齡上限，116 年 1 月 1 日起刪除此上限，同條第 2 項不得參加之情形不變。原在職而因刪除上限始符合資格者，自 116 年 1 月 1 日起取得就保身分，不溯及原勞保生效日，作業方式請洽勞保局；其餘已申報勞保者，自勞保生效之日起取得就保身分；雇主未為員工申報參加勞保者（例如僱用未滿 5 人、未自願加保），仍應於到職當日申報參加就保。","就業保險法第 5 條第 1、2 項（116 年 1 月 1 日起依 115 年 12 月 2 日修正公布之條文）、第 6 條第 1、3 項",""],
     ["<b>職業災害保險</b>：沒有人數門檻，受僱於已依法辦理登記或設有稅籍之雇主，即應參加；到職當日辦理。員工在公司完成登記或設立稅籍前就到職的，於登記或設立稅籍的當日辦理。","勞工職業災害保險及保護法第 6、12 條",""],
     ["<b>勞工退休金</b>：雇主應為適用勞動基準法之勞工按月提繳，不得低於每月工資 6%。退休金自到職之日起提繳；雇主應於到職之日起 7 日內列表通知勞保局。7 日是通知期限，不是提繳的寬限期。","勞工退休金條例第 7、14、16、18 條",""],
     ["<b>全民健康保險</b>：受僱者屬第一類被保險人，以雇主為投保單位；投保單位應於員工合於投保條件之日起三日內，向健保署辦理投保。","全民健康保險法第 7、10、15 條",""]
