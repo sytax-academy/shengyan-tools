@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_c27.py：驗證表增補 v1_33 之 Q219～Q223（頁面資料層；畫面行為由 run_c27_tests.js）。
+"""check_c27.py：驗證表增補 v1_33 之 Q219～Q224（頁面資料層；畫面行為由 run_c27_tests.js）。
 用法：python3 -I check_c27.py 〈v1.5.1 index.html〉 〈v1.5.2 index.html〉 〈D6 1151222.csv〉"""
 import sys, re, json, csv, difflib
 old, new, d6 = [open(p, encoding="utf-8").read() for p in sys.argv[1:4]]
@@ -17,11 +17,13 @@ def mask(s):
     s = re.sub(r'(name="tool-version" content=")[^"]*', r"\1", s)
     s = re.sub(r'<p class="as-of">版本 v[0-9.]+', "", s)
     s = re.sub(r"之對照欄（擷取日 115/1[02]/22(，含 115/12/17 公告之子類修訂)?）", "", s)
+    s = s.replace("只反映登記情形。家數統計仍是 115/12/17 修訂前的代號分類，當次增訂的代號尚無家數。", "只反映登記情形。")
     return re.sub(r'(id="p3-data">).*?(</script>)', r"\1\2", s, flags=re.S)
-R("Q221", mask(old) == mask(new), "遮去五處後逐字相同")
+R("Q221", mask(old) == mask(new), "遮去六處後逐字相同")
 same = all(block(old, i) == block(new, i) for i in ("data-codes", "data-phrases", "p2-data"))
 diff = sorted(c for c in set(a["m"]) | set(b["m"]) if a["m"].get(c) != b["m"].get(c))
 R("Q222", same and diff == sorted(g + ["CD01030"]), f"三資料區塊相同={same}；p3-data 有異之營業項目 {len(diff)}")
 att = re.findall(r"之對照欄（擷取日 [^）]*）", new)
-R("Q223", "115/10/22）由本工具串接" not in new and len(att) == 2 and len(set(att)) == 1, f"擷取日句 {len(att)} 處")
+R("Q223", "115/10/22" not in new and len(att) == 2 and len(set(att)) == 1, f"擷取日句 {len(att)} 處")
+R("Q224", json.loads(block(new, "p3-str").replace("<\\/", "</"))["p3_v8_count_note"].endswith("只反映登記情形。家數統計仍是 115/12/17 修訂前的代號分類，當次增訂的代號尚無家數。"), "家數口徑句")
 sys.exit(0 if all(res) else 1)
