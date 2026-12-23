@@ -6,7 +6,7 @@
 <meta name="description" content="公司登記地址該怎麼選？依營業場所與房屋持有情形逐題回答，整理登記地址、稅籍與住宅稅負要注意的事。">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light">
-<meta name="tool-version" content="2-1 v2.5.0">
+<meta name="tool-version" content="2-1 v2.4.4">
 <link rel="canonical" href="https://sytaxes.com/tools/2-1/">
 <meta property="og:title" content="地址登記決策工具｜聖彥學堂">
 <meta property="og:description" content="公司登記地址該怎麼選？依營業場所與房屋持有情形逐題回答，整理登記地址、稅籍與住宅稅負要注意的事。">
@@ -319,9 +319,10 @@ a:hover{color:var(--graphite-900);text-decoration-thickness:2px}
   cursor:pointer;line-height:1.55;font-size:17px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease
 }
 .opt:hover{background:var(--paper-0);box-shadow:var(--shadow-1);transform:translateY(-1px);border-color:var(--graphite-600)}
-.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--graphite-900);outline-offset:3px}
+.opt:focus-visible,.btn:focus-visible,.fact-btn:focus-visible,.fact-next:focus-visible{outline:3px solid var(--graphite-900);outline-offset:3px}
 .opt.selected,.opt[aria-pressed="true"]{background:var(--graphite-800);color:#FFFFFF;border-color:var(--graphite-800);box-shadow:inset 0 0 0 1px var(--brass-200);padding-right:84px}
 .opt.selected::after,.opt[aria-pressed="true"]::after{content:"✓ 已選";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--brass-200);letter-spacing:.02em}
+.fact-btn[aria-pressed="true"]::before{content:"✓ ";font-weight:700}
 .opt small{display:block;font-size:14px;color:var(--graphite-500);margin-top:4px}.opt.selected small,.opt[aria-pressed="true"] small{color:var(--paper-200)}
 .group-label{
   font-family:var(--serif);font-size:20px;font-weight:700;color:var(--graphite-900);
@@ -331,6 +332,23 @@ a:hover{color:var(--graphite-900);text-decoration-thickness:2px}
   margin:18px 0;padding:16px 18px 18px;border:1px solid var(--stone-300);border-left:3px solid var(--brass-600);
   border-radius:10px;background:var(--paper-100)
 }
+.fact-title{font-weight:700;color:var(--graphite-900);margin-bottom:10px;font-size:16px}
+.fact-mode-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 18px;max-width:860px}
+.fact-mode-card{border:1px solid var(--stone-300);background:var(--paper-0);border-radius:10px;padding:16px;min-width:0}
+.fact-mode-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-700);margin-bottom:6px}
+.fact-mode-name{font-family:var(--serif);font-size:19px;line-height:1.3;color:var(--graphite-900);font-weight:700;margin-bottom:8px}
+.fact-mode-desc{font-size:14px;line-height:1.65;color:var(--graphite-600);margin-bottom:14px}
+.fact-mode-card .question-group{margin:0;padding:0;border:0;background:transparent}
+.fact-mode-card .fact-title{font-size:15px;line-height:1.55}
+.fact-subsection{margin-top:18px;padding-top:18px;border-top:1px solid var(--stone-300)}
+.fact-subsection-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--graphite-900);margin-bottom:6px}
+.fact-subsection-note{font-size:14px;color:var(--graphite-600);line-height:1.6;margin-bottom:12px}
+.fact-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact-btn{min-height:48px;border:1px solid var(--stone-500);background:var(--paper-0);color:var(--graphite-800);border-radius:8px;cursor:pointer;padding:10px 12px;text-align:center}
+.fact-btn[aria-pressed="true"]{background:var(--graphite-800);color:#FFFFFF;border-color:var(--graphite-800);font-weight:700}
+.fact-next{margin-top:18px;width:100%;min-height:52px;border:1px solid var(--graphite-800);border-radius:8px;background:var(--graphite-800);color:#FFFFFF;font-weight:700;cursor:pointer}
+.fact-next:disabled{opacity:.42;cursor:not-allowed}
+.fact-status{font-size:13px;color:var(--graphite-600);margin-top:10px}
 .nav{margin-top:34px;padding-top:22px;border-top:1px solid var(--stone-300);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .btn{min-height:46px;padding:10px 18px;border:1px solid var(--stone-500);background:var(--paper-0);color:var(--graphite-800);border-radius:8px;cursor:pointer}
 .btn:hover{background:var(--paper-100)}.btn-primary{background:var(--graphite-800);color:#FFFFFF;border-color:var(--graphite-800)}.btn:disabled{opacity:.38;cursor:not-allowed}
@@ -400,9 +418,9 @@ table{min-width:850px;border-collapse:collapse}th,td{border-color:var(--stone-30
 }
 @media (max-width:600px){
   .main-wrap{padding:22px 16px 48px}.mobile-progress{padding:13px 16px}.mobile-tool{font-size:18px}.q-title{font-size:29px;line-height:1.4}.q-title::after{width:52px;height:3px;margin-top:14px}.result-title{font-size:28px}.result-lead{font-size:16px}
-  .opts{grid-template-columns:1fr;gap:11px}.opt{min-height:58px;font-size:16px;padding:14px 15px}.group-label{font-size:18px}.q-note,.q-note-blue,.top-disclaimer,.alt-note{padding:14px 15px}.sec-body{padding:14px 15px 16px}.sec > summary,details.cmp > summary{padding:14px 15px}.nav{flex-direction:column-reverse}.nav .btn{width:100%}.legend{line-height:1.8}.tag{margin-bottom:2px}
+  .opts{grid-template-columns:1fr;gap:11px}.opt{min-height:58px;font-size:16px;padding:14px 15px}.fact-mode-grid{grid-template-columns:1fr}.fact-actions{grid-template-columns:1fr 1fr}.group-label{font-size:18px}.q-note,.q-note-blue,.top-disclaimer,.alt-note{padding:14px 15px}.sec-body{padding:14px 15px 16px}.sec > summary,details.cmp > summary{padding:14px 15px}.nav{flex-direction:column-reverse}.nav .btn{width:100%}.legend{line-height:1.8}.tag{margin-bottom:2px}
 }
-@media (max-width:380px){.mobile-step{font-size:12px}.main-wrap{padding-left:14px;padding-right:14px}}
+@media (max-width:380px){.fact-actions{grid-template-columns:1fr}.mobile-step{font-size:12px}.main-wrap{padding-left:14px;padding-right:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 </style>
@@ -575,22 +593,24 @@ main.workspace .mobile-progress{margin:-40px -16px 26px}
 @media (max-width:600px){main.workspace .main-wrap{padding:0}}
 @media (max-width:380px){.main-wrap{padding-left:0;padding-right:0}}
 /* 選項鈕 */
-.opt{border:1.5px solid var(--stone-500);border-radius:10px;background:var(--paper-0);color:var(--graphite-800);font-size:16px;font-weight:600;box-shadow:none;transform:none}
-.opt:hover{background:var(--paper-0);border-color:var(--graphite-600);box-shadow:none;transform:none}
-.opt.selected,.opt[aria-pressed="true"]{background:var(--graphite-800);border-color:var(--graphite-800);color:var(--white-text);font-weight:600;box-shadow:none}
+.opt,.fact-btn{border:1.5px solid var(--stone-500);border-radius:10px;background:var(--paper-0);color:var(--graphite-800);font-size:16px;font-weight:600;box-shadow:none;transform:none}
+.opt:hover,.fact-btn:hover{background:var(--paper-0);border-color:var(--graphite-600);box-shadow:none;transform:none}
+.opt.selected,.opt[aria-pressed="true"],.fact-btn[aria-pressed="true"]{background:var(--graphite-800);border-color:var(--graphite-800);color:var(--white-text);font-weight:600;box-shadow:none}
 .opt small{font-size:14px;line-height:1.6;font-weight:400;color:var(--graphite-600)}
 .opt.selected small,.opt[aria-pressed="true"] small{color:var(--white-text)}
 /* 主要按鈕 */
-.btn-primary{background:var(--graphite-800);color:var(--white-text);border:0;border-bottom:3px solid var(--brass-600);border-radius:8px;font-size:16px;font-weight:700}
-.btn-primary:hover:not(:disabled){background:var(--graphite-900)}
-.btn-primary:active:not(:disabled){background:var(--graphite-950)}
+.fact-next,.btn-primary{background:var(--graphite-800);color:var(--white-text);border:0;border-bottom:3px solid var(--brass-600);border-radius:8px;font-size:16px;font-weight:700}
+.fact-next:hover:not(:disabled),.btn-primary:hover:not(:disabled){background:var(--graphite-900)}
+.fact-next:active:not(:disabled),.btn-primary:active:not(:disabled){background:var(--graphite-950)}
 /* 次要按鈕 */
 .btn:not(.btn-primary){background:var(--paper-0);color:var(--graphite-800);border:1.5px solid var(--stone-500);border-radius:8px;font-size:16px;font-weight:700;min-height:46px}
 .btn:not(.btn-primary):hover:not(:disabled){background:var(--paper-0);border-color:var(--graphite-600)}
 .btn:not(.btn-primary):active:not(:disabled){background:var(--paper-100)}
-.btn:disabled{background:var(--paper-100);color:var(--graphite-600);border:1.5px solid var(--stone-300);opacity:1;cursor:not-allowed}
+.btn:disabled,.fact-next:disabled{background:var(--paper-100);color:var(--graphite-600);border:1.5px solid var(--stone-300);opacity:1;cursor:not-allowed}
 /* 卡片與說明卡 */
+.fact-mode-card{background:var(--paper-0);border:1px solid var(--stone-300);border-radius:12px;padding:20px;box-shadow:none}
 .q-note-blue,.top-disclaimer,.alt-note,.question-group,.legend{background:var(--paper-100);border:0;border-left:3px solid var(--brass-600);border-radius:8px}
+.fact-mode-card .question-group{border:0;border-left:0}
 /* 提示訊息（錯誤級） */
 .q-note{background:var(--danger-100);border:0;border-left:3px solid var(--danger-700);border-radius:8px;padding:12px;font-size:14px;line-height:1.6;box-shadow:none;color:var(--graphite-700)}
 .q-note p{font-size:14px;line-height:1.6}
@@ -657,15 +677,15 @@ details.cmp > summary::before{content:"▶";content:"▶" / ""}
   </aside>
   <main class="workspace">
     <div class="mobile-progress" id="mobileProgress">
-      <div class="mobile-progress-top"><span class="mobile-tool"><span class="nm">地址登記</span><span class="nm">決策工具</span></span><span class="mobile-step" id="mobileStepText">第 1 步，最多 5 步</span></div>
-      <div class="mobile-track" id="mobileProgressBar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="第 1 步，最多 5 步" aria-label="目前判斷進度"><span id="mobileProgressFill"></span></div>
+      <div class="mobile-progress-top"><span class="mobile-tool"><span class="nm">地址登記</span><span class="nm">決策工具</span></span><span class="mobile-step" id="mobileStepText">第 1 步，最多 6 步</span></div>
+      <div class="mobile-track" id="mobileProgressBar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="第 1 步，最多 6 步" aria-label="目前判斷進度"><span id="mobileProgressFill"></span></div>
       <div class="mobile-flow"><button type="button" class="mobile-flow-toggle" aria-expanded="false" aria-controls="mobileFlowList" onclick="toggleMobileFlow(this)"><span class="mft-label">查看流程與已填答案</span><span class="mft-state">展開 ＋</span></button><div class="mobile-flow-list" id="mobileFlowList" hidden></div></div>
     </div>
     <div class="main-wrap">
-      <section class="tool-intro" id="toolIntro"><h1 class="tool-intro-title" tabindex="-1">公司登記地址怎麼選？登記在住家會多繳稅嗎</h1><p class="tool-intro-desc">公司要登記在住家，還是租辦公室？</p><p class="tool-intro-desc">依營業場所與房屋持有情形回答，最多 5 步，工具會分開整理：</p><ul class="tool-intro-list"><li>登記地址、稅籍登記與實際營業場所的差別</li><li>住家用來登記後，房屋持有稅與日後賣屋稅負可能受到的影響</li></ul><p class="tool-intro-desc">適合準備設立、還沒決定登記地址的創業者。</p></section>
+      <section class="tool-intro" id="toolIntro"><h1 class="tool-intro-title" tabindex="-1">公司登記地址怎麼選？登記在住家會多繳稅嗎</h1><p class="tool-intro-desc">公司要登記在住家，還是租辦公室？</p><p class="tool-intro-desc">依營業場所與房屋持有情形回答，最多 6 步，工具會分開整理：</p><ul class="tool-intro-list"><li>登記地址、稅籍登記與實際營業場所的差別</li><li>住家用來登記後，房屋持有稅與日後賣屋稅負可能受到的影響</li></ul><p class="tool-intro-desc">適合準備設立、還沒決定登記地址的創業者。</p></section>
       <div class="progress-wrap" id="progressWrap">
         <div class="progress-label" id="progressLabel"></div>
-        <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="目前判斷進度"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="目前判斷進度"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <details class="sy-principle" id="syPrinciple" open><summary>判斷原則</summary><p>登記地址、稅籍登記與實際營業場所是不同概念；住宅稅負也要把持有稅與未來售屋稅分開看。</p></details>
       <div id="stage" aria-live="polite"></div>
@@ -673,7 +693,7 @@ details.cmp > summary::before{content:"▶";content:"▶" / ""}
       <footer class="sy-foot" data-url="https://sytaxes.com/tools/2-1/">
         <p class="sy-disclaimer sy-disc" id="syFootDisc">本工具內容僅供參考，個案以主管機關認定為準。</p>
         <div class="signature"><a href="https://sytaxes.com/" target="_blank" rel="noopener noreferrer">聖彥學堂｜林彥竹會計師</a><div class="sy-book-row"><a class="sy-sig-book" href="https://sytaxes.com/contact-us/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="預約諮詢（另開新視窗）">預約諮詢<span aria-hidden="true">↗</span></a><a class="sy-all-tools" href="https://sytaxes.com/interactive-tools/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="看全部工具（另開新視窗）">看全部工具<span aria-hidden="true">↗</span></a></div></div>
-        <p class="sy-version">版本 <span class="sy-nw">v2.5.0</span>｜法規如有修正，以主管機關公告為準。</p>
+        <p class="sy-version">版本 <span class="sy-nw">v2.4.4</span>｜法規如有修正，以主管機關公告為準。</p>
       </footer>
     </div>
   </main>
@@ -689,7 +709,9 @@ function blank() {
   return {
     step: 'q1',
     q1: null, q1b: null, q2: null, q2b: null, q3: null,
-    q4type: null, q4owner: null, q5: null
+    f_platform: null, f_mobile: null, f_employee: null, f_usage: null,
+    q4type: null, q4owner: null, q5: null,
+    exception: null
   };
 }
 var state = blank();
@@ -700,6 +722,63 @@ var SY_RESULTS = ['A','B','C','D','E','H','I'];
 function syResultReady() { return SY_RESULTS.indexOf(resolveStep()) >= 0; }
 function syShowResult() { if (!SY_RES_SEEN || !syResultReady()) return; state.step = resolveStep(); render(); window.scrollTo(0, 0); }
 function isHomeOffice() { return state.q1 === 'yes' && state.q1b === 'home'; }
+function factsComplete() {
+  return state.f_platform !== null && state.f_mobile !== null &&
+         state.f_employee !== null && state.f_usage !== null;
+}
+function evaluateResidentialException(f, owner) {
+  var ownerIsSelf = (owner === 'self');
+
+  // v1.2：先判斷營業型態路徑，再分離房屋稅／地價稅的最終資格。
+  var facts104 = (f.platform === true) && (f.usage === false);
+  var facts107 = (f.mobile === true) && (f.employee === false) && (f.usage === false);
+
+  var houseTaxException;
+  if (facts107 && ownerIsSelf) {
+    houseTaxException = 'eligible';
+  } else if (facts104 && ownerIsSelf) {
+    houseTaxException = 'eligible';
+  } else if (facts104 && !ownerIsSelf) {
+    // 104 房屋稅令文未限制所有權人，但缺乏涵蓋第三人房屋的明確官方個案。
+    houseTaxException = 'needs_confirmation';
+  } else {
+    houseTaxException = 'not_eligible';
+  }
+
+  var land104Path = (facts104 && ownerIsSelf)
+      ? 'possible_continuation'
+      : (facts104 ? 'needs_confirmation' : 'not_applicable');
+
+  var land107Path = (facts107 && ownerIsSelf)
+      ? 'business_use_exception_possible'
+      : 'not_applicable';
+
+  return {
+    matched104: facts104,
+    matched107: facts107,
+    ownerIsSelf: ownerIsSelf,
+    houseTaxException: houseTaxException,
+    land104Path: land104Path,
+    land107Path: land107Path,
+    // 地價稅尚有既有核准、設籍、實際自住、面積與一處原則等事實未蒐集。
+    landTaxFinalEligibility: 'needs_confirmation',
+    blockedByOwnerOnly: !ownerIsSelf && (facts104 || facts107)
+  };
+}
+function recomputeException() {
+  if (factsComplete() && state.q4owner) {
+    state.exception = evaluateResidentialException({
+      platform: state.f_platform, mobile: state.f_mobile,
+      employee: state.f_employee, usage: state.f_usage
+    }, state.q4owner);
+  } else {
+    state.exception = null;
+  }
+  return state.exception;
+}
+var factsChangedSinceEntry = false;
+
+
 function legend() {
   return '<div class="legend">' +
     '<b>標籤說明</b>　' +
@@ -722,21 +801,67 @@ function homeOfficeBlock() {
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-risk">風險</span>住辦合一：持有稅與稅籍義務要分開看</span></summary>' +
     '<div class="sec-body">' +
       '<p><strong>登記地址、稅籍登記與實際營業場所不是同一件事。</strong>總機構應辦理稅籍登記；其他固定營業場所如果對外營業，也應分別辦理稅籍登記。是否另辦稅籍，關鍵是該處有沒有對外銷售貨物或勞務，而不是單看你有沒有在家工作。<span class="src">（稅籍登記規則第 3 條第 3 項）</span></p>' +
-      '<p><strong>房屋稅：</strong>同一間房屋同時作住家及非住家使用時，依實際使用面積分別按住家用或非住家用稅率課徵；非住家用部分的課稅面積最低不得少於全部面積 1/6。實際供營業使用的部分（例如一樓開店），屬於非住家用。只在家裡用電腦或手機處理工作、沒有客人上門，算不算供營業使用，條文沒有直接寫明，本工具不下結論，請先向所在地的地方稅稽徵機關確認。<span class="src">（房屋稅條例第 5 條第 1 項第 2 款、第 3 款）</span></p>' +
-      '<p><strong>地價稅：</strong>沒有房屋稅的 1/6 下限；能明確劃分時按實際使用比例認定（財政部「適用自用住宅用地稅率課徵地價稅認定原則」）。能否適用自用住宅用地稅率，另要看設籍、沒有出租或供營業用、面積與一處原則等要件，需另行確認。<span class="src">（土地稅法第 9 條、第 17 條）</span></p>' +
-    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div>' +
+      '<p><strong>房屋稅：</strong>若不符合住家用例外，住家與非住家混合使用時，非住家用部分依實際使用面積課徵，最低不得少於全部面積 1/6；多層式建築依財政部 66 年函，以每一層面積分別作 1/6 計算基準，不是用整棟總面積一次計算。若符合 104／107 年令，也只是先處理「會不會因這項營業型態改按非住家用」；能否進一步適用房屋稅 2.0 的自住較低稅率，還要另外看設籍、實際居住與家戶持有戶數。</p>' +
+      '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
+      '<p><strong>地價稅：</strong>沒有房屋稅的 1/6 下限；能明確劃分時按實際使用比例認定。但 104／107 年令只處理營業使用這一層，最終能否適用自用住宅用地稅率，仍須另看既有核准、設籍、實際自住、面積與一處原則等要件，需另行確認。</p>' +
+    '</div>' +
   '</details>';
 }
 
-function tenantHoldingTaxBlock() {
-  return '<details class="sec sec-info">' +
-    '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>第三人房屋：房屋稅與地價稅請房東確認</span></summary>' +
+function residentialExceptionBlock() {
+  var ex = state.exception;
+  if (!ex || (!ex.matched104 && !ex.matched107)) return '';
+
+  var house = '';
+  if (ex.houseTaxException === 'eligible') {
+    house = '<p><strong>房屋稅｜依你目前的回答，可能符合持有稅例外條件。</strong>是否實際適用，仍須由地方稅務局依個案確認。</p>';
+  } else if (ex.houseTaxException === 'needs_confirmation') {
+    house = '<p><strong>房屋稅｜你的 104 年營業型態條件成立，但房屋屬第三人持有，仍需個案確認。</strong>104 年令的房屋稅文字沒有明文限制所有權人，但目前查無足以涵蓋此持有情形的明確官方個案資料，請由房屋所有權人向所在地地方稅務局確認。</p>';
+  } else {
+    house = '<p><strong>房屋稅｜目前回答不足以成立 104／107 年令的房屋稅例外。</strong></p>';
+  }
+
+  var matched = '';
+  if (ex.matched104) {
+    matched += '<p><strong>網路銷售型｜104 年令：</strong>前提包括原供住家使用、從事網路銷售貨物或勞務、實際交易均於網路交易平臺完成，且房屋未供辦公或堆置貨物等其他營業使用。房屋稅的令文效果是符合條件者「繼續」按住家用稅率；地價稅則只讓原已核准自用住宅用地稅率者有機會繼續，不會創設新的優惠。</p>';
+  }
+  if (ex.matched107) {
+    matched += ex.ownerIsSelf
+      ? '<p><strong>行動裝置型｜107 年令：</strong>未僱用員工、營業活動均以行動裝置完成、房屋未供辦公或存放營業設備物品，且房屋及土地須為負責人本人、配偶或直系親屬所有。這一條明文由房屋及土地所有權人依規定提出申請，由地方稅務機關個案審查。</p>'
+      : '<p><strong>行動裝置型｜107 年令：</strong>你的營業方式接近其型態條件，但 107 年令明文要求房屋及土地為負責人本人、配偶或直系親屬所有；目前所有權條件不符，因此這一條不適用。</p>';
+  }
+
+  var land = '<p><strong>地價稅｜最終優惠資格仍需另行確認。</strong>104 年令須先確認該地原本是否已按自用住宅用地稅率課徵；107 年令也只處理「營業使用」這一項例外。設籍、實際自住、面積與一處原則等其他要件仍須另外確認。</p>';
+
+  var procedure = '';
+  if (ex.matched104) {
+    procedure += '<p><strong>104 年令程序：</strong>令文用語是「仍准繼續／亦准繼續」；實際申報、查核及應備文件，請依房屋與土地所在地地方稅務局要求辦理。</p>';
+  }
+  if (ex.matched107 && ex.ownerIsSelf) {
+    procedure += '<p><strong>107 年令程序：</strong>房屋及土地所有權人得依房屋稅條例與土地稅法規定提出申請，由地方稅務機關依個案審查；主管機關得查核實際使用情形，實務上可能現場勘查，但現勘不是令文明定的全國必經程序。</p>';
+  }
+
+  return '<div class="q-note-blue"><p><strong>尚待確認：</strong>以下區塊引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
+    '<details class="sec sec-ok">' +
+    '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-good">例外</span>持有稅例外說明｜104／107 年令</span></summary>' +
+    '<div class="sec-body"><p><strong>以下為持有稅例外說明，包含 104 年令與 107 年令。</strong></p>' + house + matched + land +
+      '<div class="q-note-blue" style="margin-top:14px"><p><strong>房屋稅 2.0：住家用不等於一定是自住 1%／1.2%。</strong></p><p>104／107 年令處理的是「這項稅籍登記或營業型態會不會讓房屋改按非住家用（營業用）」；就算維持住家用分類，自住較低稅率仍要另外符合無出租或供營業使用、本人／配偶／直系親屬實際居住並設籍，以及家戶全國持有戶數等現行要件。</p></div>' +
+      procedure +
+      '<p><strong>持有稅例外不能直接套到賣房時的稅。</strong>房地合一稅與土地增值稅要依各自法規與實際使用事實重新判斷；有稅籍登記不代表交易稅優惠一定失格，也不能反過來假設一定安全。</p>' +
+      '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">官方來源｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">官方來源｜107 年令</a><a href="https://www.mof.gov.tw/house/multiplehtml/41e7424fa26e4d41905ed1800fd9fabc" target="_blank" rel="noopener noreferrer">官方來源｜房屋稅 2.0</a></div>' +
+    '</div></details>';
+}
+
+function tenantExceptionBlock() {
+  return '<div class="q-note-blue"><p><strong>尚待確認：</strong>以下區塊引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
+    '<details class="sec sec-info">' +
+    '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>第三人房屋：107 明確不適用，104 房屋稅需個案確認</span></summary>' +
     '<div class="sec-body">' +
-      '<p><strong>先看房東現在怎麼課稅。</strong>供自住使用的房屋稅率與自用住宅用地的地價稅率，條文都要求沒有出租，也沒有供營業。房子已經租給你，房東目前按哪一種稅率課徵，要看稅單才知道。<span class="src">（房屋稅條例第 5 條第 4 項；土地稅法第 9 條）</span></p>' +
-      '<p><strong>你在這裡登記或營業，稅會不會再改變，要看實際使用情形。</strong>條文沒有直接寫明「只登記地址」或「只在屋內用電腦工作」怎麼認定，本工具不下結論。請房東拿房屋稅單與地價稅單，向所在地的地方稅稽徵機關確認。</p>' +
-      '<p><strong>評估時請先保守估算：</strong>不要先假設房東的稅不會增加。</p>' +
-      '</div></details>';
+      '<p><strong>107 年令明確不適用。</strong>它要求房屋及土地為負責人本人、配偶或直系親屬所有；你承租的是第三人房屋，不符合這個所有權要件。</p>' +
+      '<p><strong>104 年令的房屋稅部分仍需確認。</strong>令文沒有明文限制房屋所有權人，但目前查無足以涵蓋承租第三人房屋的明確官方個案資料。請由房屋所有權人向所在地地方稅務局確認，不要把例外當成既得權，也不要自行放棄可能權益。</p>' +
+      '<p><strong>地價稅最終資格仍需確認。</strong>104 年令只可能讓原已核准的自用住宅用地優惠繼續；107 的所有權條件又不成立，而自用住宅用地另有設籍、實際自住、無出租等一般要件。承租情形請由土地所有權人個案確認。</p>' +
+      '<p><strong>評估時請先保守估算：</strong>不要先把任何持有稅優惠算成已經取得；取得房東同意後，再由房東與地方稅務局確認。</p>' +
+    '</div></details>';
 }
 
 function landmines() {
@@ -758,16 +883,24 @@ function landminesForTenant() {
 }
 
 function landmine1(tag) {
+  var ex = state.exception;
+  var intro = '';
+  if (ex) {
+    if (ex.houseTaxException === 'eligible') {
+      intro += '<p><strong>房屋稅：你有可能符合 104／107 的例外條件，但仍須按各該令釋與地方稅務局程序確認。</strong></p>';
+    } else if (ex.houseTaxException === 'needs_confirmation') {
+      intro += '<p><strong>房屋稅：104 年營業型態條件可能成立，但第三人房屋仍需個案確認。</strong></p>';
+    }
+    intro += '<p><strong>地價稅：最終優惠資格仍需另行確認。</strong>104 是維持既有優惠，107 只處理營業使用這一項；其他自用住宅用地要件仍須自行核對。</p>';
+  }
   return '<details class="sec sec-warn">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-risk">風險</span>地雷一｜房屋稅與地價稅的持有成本' + tag + '</span></summary>' +
-    '<div class="sec-body">' +
-      '<p><strong>只把公司或行號登記在家裡，房屋稅會不會增加，本工具不下結論。</strong>條文看的是實際使用情形，沒有直接寫明「只登記地址」「只在網路上交易」或「只用手機工作」怎麼認定。財政部過去對部分網路與行動裝置營業型態發布過解釋令。這些令是否編入 115 年版房屋稅法令彙編、116 年起能否繼續適用於房屋稅，本工具尚未確認（最近查詢：115 年 12 月 22 日），因此暫不引用；實際認定請向房屋所在地稅捐機關確認。</p>' +
-      '<p><strong>如果被認定有一部分供營業使用，房屋稅有法定下限。</strong>房屋同時作住家及非住家使用者，以實際使用面積分別課徵；非住家用部分課稅面積最低不得少於全部面積 <span class="num">1/6</span>。這是計算下限，不是可以選擇或申請的方案。<span class="src">（房屋稅條例第 5 條第 1 項第 3 款）</span></p>' +
-      '<p><strong>按住家用課徵，不等於適用自住的較低稅率。</strong>自住的房屋稅率另要求本人、配偶或直系親屬在該屋辦竣戶籍登記，而且沒有出租或供營業，並須符合財政部所定的其他要件。<span class="src">（房屋稅條例第 5 條第 4 項）</span></p>' +
-      '<p><strong>地價稅沒有 1/6 下限。</strong>能明確劃分時，可按房屋實際使用情形所占土地面積比例認定（財政部「適用自用住宅用地稅率課徵地價稅認定原則」）；但能不能適用自用住宅用地稅率，仍要另外符合自用住宅用地的法定要件，包括設籍、沒有出租或供營業用。<span class="src">（土地稅法第 9 條、第 17 條）</span></p>' +
-      '<div class="official-links"><a href="https://www.mof.gov.tw/house/multiplehtml/41e7424fa26e4d41905ed1800fd9fabc" target="_blank" rel="noopener noreferrer">官方來源｜房屋稅 2.0</a></div>' +
-    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div></details>';
+    '<div class="sec-body"><p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' + intro +
+      '<p><strong>房屋稅有法定下限。</strong>房屋同時作住家及非住家使用者，以實際使用面積分別課徵；非住家用部分課稅面積最低不得少於全部面積 <span class="num">1/6</span>。多層式建築依財政部 66 年台財稅第 33437 號函，以<strong>每一層面積</strong>分別作 1/6 計算基準；這是計算下限，不是可以選擇或申請的方案。</p>' +
+      '<p><strong>地價稅沒有 1/6 下限。</strong>能明確劃分時，可按房屋實際使用情形所占土地面積比例認定；但能不能適用自用住宅用地稅率，仍要另外符合自用住宅用地的法定要件。</p>' +
+      '<p><strong>104 年令是「維持」不是「創設」。</strong>若目前土地本來就不是按自用住宅用地稅率課徵，104 年令不會把它變成自用。你可以先看最近一期地價稅單，再向地方稅務局確認。</p>' +
+      '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">查看官方原文｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">查看官方原文｜107 年令</a></div>' +
+    '</div></details>';
 }
 
 function landmine2(tag) {
@@ -775,20 +908,19 @@ function landmine2(tag) {
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-risk">重大風險</span>地雷二｜賣房稅務看「實際使用」，不是只看有沒有登記' + tag + '</span></summary>' +
     '<div class="sec-body">' +
       '<p><strong>先抓住原則：</strong>有稅籍登記，不等於房地合一稅或土地增值稅的自用優惠一定失格；反過來，也不能因為沒有明顯辦公痕跡就假設一定安全。兩個稅要依各自法規與房屋／土地的<strong>實際使用事實</strong>分開判斷。</p>' +
-      '<p><strong>房地合一稅：</strong>自住優惠要求交易前 6 年內無出租、供營業或執行業務使用等條件。現行規則有 400 萬元免稅額與超過部分 10% 的優惠（10% 稅率限境內居住之個人），但目前<strong>查無</strong>對應函釋明確處理「只有稅籍登記、住宅實際未供營業使用」的情形，因此目前不能直接判定自住優惠一定失格或一定保留。</p>' +
-      '<div class="calc"><div>若實際使用事實導致自住優惠失格，差額可能很大</div><div>例：境內居住之個人，課稅所得 600 萬元、且其他條件符合自住</div><div>符合自住：（600 萬 − 400 萬）× 10% ＝ 20 萬元</div><div>若改按持有超過 5 年未逾 10 年稅率 20%：600 萬 × 20% ＝ 120 萬元</div><div class="gap">示意差距 100 萬元；實際仍依取得日、持有年限與事實判斷</div></div>' +
+      '<p><strong>房地合一稅：</strong>自住優惠要求交易前 6 年內無出租、供營業或執行業務使用等條件。現行規則有 400 萬元免稅額與超過部分 10% 的優惠，但目前<strong>查無</strong>對應函釋明確處理「只有稅籍登記、住宅實際未供營業使用」的情形，因此目前不能直接判定自住優惠一定失格或一定保留。</p>' +
+      '<div class="calc"><div>若實際使用事實導致自住優惠失格，差額可能很大</div><div>例：課稅所得 600 萬元、且其他條件符合自住</div><div>符合自住：（600 萬 − 400 萬）× 10% ＝ 20 萬元</div><div>若改按持有超過 5 年未逾 10 年稅率 20%：600 萬 × 20% ＝ 120 萬元</div><div class="gap">示意差距 100 萬元；實際仍依取得日、持有年限與事實判斷</div></div>' +
       '<p><strong>土地增值稅：</strong>一般性的證據邊界應看財政部 75 年台財稅第 7553304 號函：原供營業使用者，以註銷／變更登記為原則，也可提出其他確切證明，由稽徵機關認定出售前 1 年確無出租或營業。部分自用、部分非自用且能明確劃分時，89 年函亦支持按實際使用比例處理。74 年台財稅第 16262 號函是魚市場魚貨承銷人／消費市場魚販的特定個案，只作窄例示，不作一般性判準。</p>' +
       '<p>一生一次的自用住宅用地優惠仍有出售前 1 年內未供營業使用或出租等要件；一生一屋另有更長期間與其他限制。重點仍是實際使用與各項法定條件，而不是看到登記資料就直接下結論。</p>' +
-      '<p><strong>所以正確做法：</strong>如果未來可能出售，請保留能證明住宅實際使用情形的資料，出售前再由會計師依房地合一稅與土地增值稅各自規則檢查，不要拿房屋稅或地價稅的認定直接套過去。</p>' +
+      '<p><strong>所以正確做法：</strong>如果未來可能出售，請保留能證明住宅實際使用情形的資料，出售前再由會計師依房地合一稅與土地增值稅各自規則檢查，不要把 104／107 年持有稅例外直接套過去。</p>' +
       '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL002321" target="_blank" rel="noopener noreferrer">官方來源｜75 年台財稅第 7553304 號函</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL002841" target="_blank" rel="noopener noreferrer">官方來源｜89 年台財稅第 0890450770 號函</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL002305" target="_blank" rel="noopener noreferrer">窄例示｜74 年魚販個案函</a></div>' +
-    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div></details>';
+    '</div></details>';
 }
 
 function landmine3(tag) {
   return '<details class="sec sec-grey">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>地雷三｜隱私與客戶觀感' + tag + '</span></summary>' +
-    '<div class="sec-body"><p>登記地址是公開資訊，任何人透過商工登記資料都可能查到；有些客戶也會用街景查看公司外觀。若你重視住家隱私，這是設在自宅避不掉的成本。</p></div>' +
+    '<div class="sec-body"><p>登記地址是公開資訊，任何人透過商工登記資料都可能查到；有些客戶也會用街景查看公司外觀。若你重視住家隱私，這是自宅設址無法用稅務例外消除的成本。</p></div>' +
   '</details>';
 }
 
@@ -796,26 +928,22 @@ function restoreDuty() {
   return '' +
   '<details class=\"sec sec-warn\">' +
     '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class=\"sec-title\">' +
-    '<span class=\"tag tag-risk\">風險</span>房屋稅如果曾因設址改課，公司遷走或結束後記得申請改回來</span></summary>' +
+    '<span class=\"tag tag-risk\">風險</span>公司遷走或結束後，記得把房屋用途改回來</span></summary>' +
     '<div class=\"sec-body\">' +
       '<p>這是設址自宅最容易被漏掉的一步，而且代價不小。</p>' +
-      '<p>如果房屋曾因設址而有一部分或全部改按非住家用稅率課徵，公司日後遷址、停業或解散之後，不會自動改回來。' +
-      '納稅義務人必須主動向地方稅務局申報房屋供住家使用，經核准後才會恢復住家用稅率。</p>' +
+      '<p>公司日後遷址、停業或解散之後，房屋不會自動變回自住。' +
+      '你必須主動向地方稅務局申報房屋供住家使用，經核准後才會恢復住家用稅率。</p>' +
       '<p><strong>而且有期限。</strong>使用情形變更致稅額減少者，' +
       '原則應於當期開徵 40 日前申報；逾期申報者，' +
       '自申報之次期才開始適用較低稅率，本期仍按原來的較高稅率課徵。' +
       '<span class="src">（房屋稅條例第 7 條）</span></p>' +
       '<p>房屋稅在 113 年 7 月修法後改採全國歸戶、差別稅率（俗稱囤房稅 2.0），' +
       '非自住住家用房屋適用的稅率明顯高於自住。' +
-      '若忘了申請改回，房屋會繼續按非住家用稅率課徵；改回住家用以後，能不能適用自住稅率，還要符合自住的條件。</p>' +
+      '若忘了申請改回，這間房子會被當成非自住房屋持續課稅。</p>' +
       '<p>另請注意，房屋實際使用情形變更、或戶籍遷出導致不再符合自住條件時，' +
       '所有權人應主動申報調整，逾期可能被補稅甚至處罰。' +
-      '</p>' +
-      '<p><strong>地價稅要另外申請。</strong>如果地價稅也曾由自用住宅用地稅率改按一般稅率，之後恢復符合條件，土地所有權人要在每年地價稅開徵 40 日前提出申請；逾期申請的，自申請的次年才開始適用。<span class="src">（土地稅法第 41 條第 1 項）</span></p>' +
-      '<p>把這件事寫進你的退場清單，不要等稅單來了才發現。</p>' +
-      '<p><strong>日後若要出售，改回住家用也是證據。</strong>出售原供營業用的土地時，若房屋已依房屋稅條例第 7 條申報改為自住使用，經稽徵機關核准按住家用稅率課徵房屋稅，且查明沒有出租，該土地應視為無供營業用。但土地增值稅的自用住宅用地稅率，另要求出售前 1 年內未曾供營業使用或出租，並須符合其他法定要件，改回住家用的時點要算進去。<span class="src">（財政部 75/06/25 台財稅第 7553304 號函第 3 點；土地稅法第 34 條第 2 項）</span></p>' +
-    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div>' +
+      '把這件事寫進你的退場清單，不要等稅單來了才發現。</p>' +
+    '</div>' +
   '</details>';
 }
 
@@ -827,11 +955,11 @@ function zoningNote() {
     '<div class="sec-body">' +
     '<p>住宅區能不能供營業使用，受土地使用分區管制與建築管理規定限制，' +
     '這與稅務是兩件不同的事，兩邊都要過。</p>' +
-    '<p>臺北市設有營業場所預先查詢（預審）制度，辦理設立、遷址及新增營業項目登記前，' +
-    '須檢附「營業場所預先查詢系統」的查詢結果，或填寫「營業場所土地使用分區管制與建築管理規定查詢表」；未檢附時如何處理，以臺北市商業處最新公告為準。</p>' +
+    '<p>臺北市目前設有前置預審制度，辦理設立、遷址及新增營業項目登記前，' +
+    '須先以「營業場所預先查詢系統」查詢並檢附預審結果；未檢附者，依官方程序應<strong>補附後始續行</strong>，不是直接定性為永久不予受理。</p>' +
     '<p><strong>臺北「住宅為主兼辦公室」：</strong>特定分區如依此程序申請，官方要求另附切結書與土地使用分區證明，且住宅實際使用比例須超過 3/5、辦公室小於 2/5；是否適用仍以臺北市最新預審公告與個案查詢結果為準。</p>' +
     '<p>各縣市的前置查詢與審查流程不同，請以營業所在地政府最新規定為準。' +
-    '這不等於沒有限制；違規使用依都市計畫法第 79 條可處土地或建築物所有權人、使用人或管理人 6 萬元以上 30 萬元以下罰鍰，經命改善而不改善者得按次處罰，' +
+    '這不等於沒有限制；違規使用依都市計畫法第 79 條可連續裁處 6 萬元以上 30 萬元以下罰鍰，' +
     '並得停止供水供電。</p>' +
     '<p><strong>建築管理是另一條獨立軸線：</strong>土地使用分區合法，不代表建築物的使用類組當然合法。建築法第 73 條涉及建築物依核定用途使用及變更使用；第 91 條另有違規使用的處罰規定。設址前應同步核對使用執照／建物用途與建築管理要求。</p>' +
     '<p>設址前建議向所在地政府的都計、建管單位查詢。</p>' +
@@ -851,7 +979,7 @@ function unsureWarn() {
   '<details class=\"sec sec-warn\">' +
     '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-risk">風險</span>出售規劃「不確定」的額外風險</span></summary>' +
     '<div class="sec-body">' +
-    '<p>地雷二的代價是所有選項裡最高的。房地合一稅與土地增值稅對「供營業使用」有各自的自用優惠判準，不能拿房屋稅或地價稅的認定直接套過去。</p>' +
+    '<p>地雷二的代價是所有選項裡最高的。房地合一稅與土地增值稅對「供營業使用」有各自的自用優惠判準，而且目前未查得可直接沿用房屋稅／地價稅例外的官方函釋。</p>' +
     '<p>雖然屬於回溯期間而非永久失格，但房地合一稅要另外滿足 6 年，' +
     '實質上是一個換屋週期的長度。</p>' +
     '<p>在你確定近年不會出售之前，設址自宅仍屬於承擔風險的決定。' +
@@ -864,10 +992,12 @@ function homeNextSteps() {
   return '<details class="sec sec-info">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-duty">下一步</span>把這三件事確認完，再決定是否設在住家</span></summary>' +
     '<div class="sec-body">' +
-      '<p><strong>一、找出最近一期房屋稅單與地價稅單。</strong>先看目前各按哪一種稅率課徵，才知道會不會改變。</p>' +
-      '<p><strong>二、把實際使用情形告訴所在地的地方稅稽徵機關。</strong>說明屋內哪些空間拿來做什麼、面積多大、有沒有客人上門，請他們確認房屋稅與地價稅會不會改變、要不要申報。申報的人是房屋稅納稅義務人與土地所有權人；房子不是你的，請所有權人處理。使用情形變更使房屋稅增加者，應於變更之次期房屋稅開徵 40 日以前申報，沒有申報也一樣從變更之次期開始適用較高稅額；地價稅原適用自用住宅用地稅率、之後不再符合條件者，土地所有權人應即申報。<span class="src">（房屋稅條例第 7 條第 2 項；土地稅法第 41 條第 2 項）</span></p>' +
-      '<p><strong>三、有售屋規劃時另做交易稅檢查。</strong>房地合一與土地增值稅看實際使用與各自條件，不能拿房屋稅或地價稅的認定直接套用。</p>' +
-      '</div></details>';
+      '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
+      '<p><strong>一、找出最近一期房屋稅單與地價稅單。</strong>104 年地價稅只能維持「原經核准」的優惠；地價稅最終資格仍需另行確認。</p>' +
+      '<p><strong>二、若要主張 104／107 年例外，依對應程序詢問地方稅務局。</strong>104 的申報／查核方式依所在地要求；107 則由房屋及土地所有權人依法提出申請。</p>' +
+      '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">查看官方原文｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">查看官方原文｜107 年令</a></div>' +
+      '<p><strong>三、有售屋規劃時另做交易稅檢查。</strong>房地合一與土地增值稅看實際使用與各自條件，不能把持有稅例外直接套用。</p>' +
+    '</div></details>';
 }
 
 function altHint() {
@@ -880,6 +1010,18 @@ function altHint() {
 }
 
 /* 設算租金（無實際給付時） */
+function relationshipTaxNote() {
+  return '<details class="sec sec-info">' +
+    '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>115 年親屬關係比照要分稅目看</span></summary>' +
+    '<div class="sec-body">' +
+      '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
+      '<p>115 年 7 月 23 日台財稅字第 11504562700 號令的比照範圍是<strong>稅目限定</strong>，不能做成全域關係規則。</p>' +
+      '<p><strong>房屋稅自住與土地稅法特定自用／重購規則：</strong>新令有明示比照範圍，依該令射程處理。</p>' +
+      '<p><strong>107 年令：</strong>115 年新令未把 107 年令列入，不自行擴張；若你的關係認定需靠該新令，這一段請向地方稅務局個案確認。</p>' +
+      '<p><strong>所得稅設算租賃收入的「他人」：</strong>115 年新令未擴張到所得稅法第 14 條／施行細則第 16 條，因此不能把同一套關係比照直接套到設算租賃收入。</p>' +
+    '</div></details>';
+}
+
 function imputedRent() {
   return '<details class="sec sec-warn">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-duty">義務</span>設算租賃收入：只有一種情形可直接判定免設算</span></summary>' +
@@ -891,8 +1033,7 @@ function imputedRent() {
       '<p><strong>合夥：</strong>若<strong>房屋所有權人本身也是合夥人／執業者</strong>，財政部 81 年函允許先減除其自用部分，再就供其他合夥人使用部分計算；自用部分可按出資比例或約定分配盈餘比例認定。若所有權人本身不是合夥人，這個「自用部分」前提不能直接套用，仍需個案確認。實際比例需另行計算；評估成本時先以「需要設算／需要計算」處理。</p>' +
       '<p><strong>設算租賃收入不等於公司真的有付租金。</strong>沒有實際給付時，公司端原則上沒有租金扣繳；若有代付屋主稅捐或其他固定對價，則要重新判斷是否視同租金。</p>' +
       '<div class="official-links"><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/taxation-scope/which-income/xz6kvJ3" target="_blank" rel="noopener noreferrer">官方來源｜無償供公司使用</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL006390" target="_blank" rel="noopener noreferrer">官方來源｜合夥比例規則</a></div>' +
-    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div></details>';
+    '</div></details>';
 }
 
 function leaseTax(title) {
@@ -901,7 +1042,7 @@ function leaseTax(title) {
     '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-duty">義務</span>' + (title || '有實際給付租金：扣繳與申報') + '</span></summary>' +
     '<div class="sec-body">' +
 
-    '<p>辦理設立登記時，承租的場所可以附房屋租賃契約影本，代替建物所有權人同意書。不論附哪一種，只要你有給付租金，就要依規定申報憑單（達扣繳門檻者並應扣繳），房東的租賃所得會因此被國稅局掌握。' +
+    '<p>辦理設立登記時須檢附房屋租賃契約，租約送出後房東的租賃所得就被掌握了。' +
     '下列租賃所得與扣繳示例有身分前提，請先看各段標示。</p>' +
 
     '<p><strong>租賃所得怎麼算｜年度資料：</strong>房東如未提出必要損耗及費用的證明，' +
@@ -911,9 +1052,9 @@ function leaseTax(title) {
     '<p>房東亦得檢附憑證核實列報，57% 不是唯一算法，而是未核實列舉時的部頒標準。' +
     '另收有押金者，須按規定利率設算租賃收入一併申報。</p>' +
 
-    '<div class="q-note-blue" style="margin-top:12px"><p><strong>以下 10%／2.11%／12.11% 試算只適用於三個條件同時成立：</strong>房東是中華民國境內居住之個人、屬適用補充保費的健保保險對象，而且沒有免扣取事由。補充保費 2.11% 為現行費率，核對日 115/12/31。</p><p>若房東是非居住者、非適用補充保費對象、營利事業／法人，或有其他免扣取情形，請不要套用下列示例，先向會計師、記帳士或主管機關確認。</p><p>另外還有一個金額前提：單次給付租金超過 1,000 萬元時，補充保費只算到 1,000 萬元為止，12.11% 合計與「稅費負擔與租金換算」區塊的換算公式都不能直接套用。</p><p>免扣補充保費的常見情形：房東是健保第五類被保險人（低收入戶成員），或沒有投保資格、已喪失投保資格，這筆租金的補充保費全部免扣；房東是中低收入戶成員、中低收入老人、領取身心障礙生活補助費者等，單次給付租金未達勞動部公告之最低工資時，免扣補充保費。房東要在收租前提出證明文件（沒有投保資格或已喪失投保資格者為主動告知，由你向健保署確認）。免扣補充保費，不等於免扣繳所得稅；房東是境內居住之個人，而且每次應扣繳的稅額超過 2,000 元時，仍應扣繳 10%。<span class="src">（全民健康保險扣取及繳納補充保險費辦法第 4 條第 2 項第 5、6、8 款、第 5 條第 1 項；最低工資法第 18 條）</span></p></div>' +
-    '<p><strong>在上述適用前提下，扣繳與補充保費的門檻不同</strong>：每次應扣繳的稅額超過 2,000 元才須代扣繳；' +
-    '租金扣繳率為 <span class="num">10%</span>，所以單次給付租金 2 萬元以下不必扣繳；超過 2 萬元時，以算出的稅額是否超過 2,000 元為準（只超過 2 萬元幾元時，稅額元以下如何處理，請向國稅局確認）；單次給付達到 2 萬元，' +
+    '<div class="q-note-blue" style="margin-top:12px"><p><strong>以下 10%／2.11%／12.11% 試算只適用於三個條件同時成立：</strong>房東是中華民國境內居住之個人、屬適用補充保費的健保保險對象，而且沒有免扣取事由。</p><p>若房東是非居住者、非適用補充保費對象、營利事業／法人，或有其他免扣取情形，請不要套用下列示例，先向會計師、記帳士或主管機關確認。</p><p>另外還有一個金額前提：單次給付租金超過 1,000 萬元時，補充保費只算到 1,000 萬元為止，12.11% 合計與「稅費負擔與租金換算」區塊的換算公式都不能直接套用。</p></div>' +
+    '<p><strong>在上述適用前提下，扣繳與補充保費的門檻不同</strong>：單次給付租金超過 2 萬元，' +
+    '須代扣繳 <span class="num">10%</span> 的租賃所得稅；單次給付達到 2 萬元，' +
     '須扣取 <span class="num">2.11%</span> 的補充保險費，' +
     '兩者都要扣、而且單次給付不超過 1,000 萬元時，合計 <span class="num">12.11%</span>。</p>' +
     '<p><strong>補充保費有單次上限</strong>：單次給付超過 1,000 萬元的部分，免扣補充保費，也就是補充保費最多以 1,000 萬元計算。<span class="src">（全民健康保險法第 31 條第 1 項但書；全民健康保險扣取及繳納補充保險費辦法第 4 條第 2 項第 1 款）</span></p>' +
@@ -936,10 +1077,7 @@ function leaseTax(title) {
 
     '<p><strong>兩個繳納期限不一樣</strong>：扣繳稅款於次月 10 日前繳納' +
     '<span class="src">（所得稅法第 92 條）</span>；補充保費於給付日之次月底前繳納' +
-    '<span class="src">（全民健康保險法第 31 條第 1 項）</span>。兩者另須於次年 1 月底前辦理申報；1 月遇連續 3 日以上國定假日（例如春節在 1 月）時，延長至 2 月 5 日，' +
-    '這是法條明定，看當年 1 月的假日就能判斷，不必另等公告。公司或行號解散、廢止、合併或轉讓時，不等到次年：扣繳憑單應隨時填發，並於 10 日內向國稅局申報（所得稅法另把事業「變更」也列在內，是否屬於這種變更，請向國稅局確認）；已扣取的補充保費，應於 10 日內向健保署填報扣費明細。' +
-    '補充保費如果每次繳納時已用電子媒體一併填報扣費明細，可以不必再於次年 1 月底前彙報。' +
-    '<span class="src">（所得稅法第 92 條第 1 項；全民健康保險扣取及繳納補充保險費辦法第 10 條第 1 項、第 3 項）</span></p>' +
+    '<span class="src">（全民健康保險法）</span>。兩者另均須於次年 1 月底前辦理申報。</p>' +
 
     '<p><strong>115 年度要注意扣繳義務人已經換人。</strong>' +
     '114 年 1 月 1 日起，事業給付所得的扣繳義務人由「事業負責人」改為「事業本身」。' +
@@ -947,9 +1085,8 @@ function leaseTax(title) {
     '<p>申報時扣繳義務人欄應填公司名稱而非負責人姓名，' +
     '違反規定的處罰對象也隨之由負責人個人改為公司。</p>' +
     '<p><span class="num">免扣繳不等於免申報。</span>租金未達門檻而未扣繳者，' +
-    '仍應於每年 1 月底前列單申報（遇前述延長時至 2 月 5 日），並於 2 月 10 日前（遇前述延長時至 2 月 15 日）填發免扣繳憑單' +
-    '（已依限申報者，依所得稅法第 94 條之 1 在一定條件下得免填發，條件以國稅局說明為準，不確定時仍應填發；房東要求時仍應填發）。公司或行號解散、廢止、合併或轉讓時，不等到次年，應隨時填發免扣繳憑單，並於 10 日內列單申報（所得稅法另把事業「變更」也列在內，是否屬於這種變更，請向國稅局確認）。' +
-    '未依限申報有罰鍰。<span class="src">（所得稅法第 89 條第 3 項、第 94 條之 1）</span></p>' +
+    '仍應於每年 1 月底前列單申報，並於 2 月 10 日前填發免扣繳憑單，' +
+    '未依限申報有罰鍰。<span class="src">（所得稅法第 89 條第 3 項）</span></p>' +
 
     '<p><span class="num">提醒：</span>打 AB 約將租約金額壓在 2 萬元以下以規避扣繳，' +
     '是違法行為，非常不建議。而且如上所述，就算金額真的低於門檻，' +
@@ -972,10 +1109,10 @@ function grossUpNote() {
     '簽約前務必確認雙方講的是哪一個。</p>' +
     '<p>租賃雙方可以約定由承租人負擔扣繳稅款與補充保費，這在實務上很常見，' +
     '本身沒有問題。</p>' +
-    '<p>但要注意：承租人代出租人負擔的稅費，實際就是租金的一部分；' +
-    '本工具據此認為，應併入給付租金計算給付總額後辦理扣繳與憑單申報。' +
-    '<span class="src">（財政部 48 年台財稅發第 01035 號令；併入給付總額辦理扣繳為本工具依該令與所得稅法第 88 條之推論，非該令文字；' +
-    '承租人代負擔之補充保費是否併入計算，本工具未查得官方出處，請向健保署確認）</span></p>' +
+    '<p>但要注意：由承租人代出租人負擔的稅費，視同租金，' +
+    '應併入給付租金計算給付總額後辦理扣繳與憑單申報。' +
+    '<span class="src">（財政部 48 年台財稅發第 01035 號令。' +
+    '補充保費部分之處理依國稅局實務見解，非該令文字）</span></p>' +
     '<p>換句話說，你不能一邊讓房東實收約定金額、一邊只按實收金額扣繳，' +
     '那會構成短漏扣繳。正確做法是先把給付總額換算出來：</p>' +
     '<p>這個換算公式只適用於兩項都要扣、而且換算出來的租約金額（也就是單次給付）不超過 1,000 萬元的情形；要用換算出來的租約金額判斷，不是用房東實收判斷。超過時補充保費只算到 1,000 萬元，公式不同，請個案試算。</p>' +
@@ -987,7 +1124,6 @@ function grossUpNote() {
       '<div>補充保費　34,133 × 2.11% ≒ 720 元</div>' +
       '<div class="gap">你總支出 34,133 元，房東實收 30,000 元</div>' +
     '</div>' +
-    '<p>換算結果有小數時，租約金額取整數後，請再用這個金額分別算一次扣繳稅額與補充保費，確認房東實收是否剛好是約定的金額；不合時把租約金額加減 1 元再算。</p>' +
     '<div class="calc">' +
       '<div><strong>兩個情境並排比較</strong></div>' +
       '<div>情境一　租約 30,000 → 你總支出 30,000，房東實收 26,367</div>' +
@@ -1000,8 +1136,7 @@ function grossUpNote() {
     '<p>不過講白一點，這個換算實務上很麻煩，' +
     '最後到底怎麼算、稅費由誰吸收，還是看你和房東怎麼談。' +
     '上面說的是應該怎麼做，簽約前建議與你的記帳士確認實際處理方式。</p>' +
-  '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div></details>';
+  '</div></details>';
 }
 
 /* 商務中心租金的特別提醒 */
@@ -1026,8 +1161,8 @@ function fullTable() {
       '<thead><tr><th>比較面向</th><th>自宅</th><th>親友家</th><th>商務中心</th><th>實體店面／辦公室</th></tr></thead>' +
       '<tbody>' +
         '<tr><th>持有稅<br>（房屋稅、地價稅）</th>' +
-          '<td class="hl">風險｜可能增加；依實際使用情形認定，請先向地方稅稽徵機關確認</td>' +
-          '<td>提醒｜可能影響親友；依實際使用情形認定，請所有權人先確認</td>' +
+          '<td class="hl">風險｜可能增加；104／107 僅是特定持有稅例外，地價稅最終資格仍需確認</td>' +
+          '<td>提醒｜可能影響親友；104 對第三人房屋仍需個案確認</td>' +
           '<td class="good">有利｜通常不直接影響你自有住宅；仍要確認實際營業場所</td>' +
           '<td>中性｜依實際使用、所在地與建築物用途規則判斷</td></tr>' +
         '<tr><th>賣房稅務風險<br>（房地合一稅、土地增值稅）</th>' +
@@ -1046,17 +1181,17 @@ function fullTable() {
           '<td>有可信任且願意理解稅務影響的親友</td>' +
           '<td>沒有固定場所、重視住家隱私時的常見選項</td><td>有實體營業需求</td></tr>' +
         '<tr><th>主要注意事項</th>' +
-          '<td class="hl">持有稅與交易稅分開判斷；混合使用時，非住家用部分之房屋稅課稅面積不得少於全部面積 1/6</td>' +
+          '<td class="hl">持有稅例外與交易稅分開判斷；多層建築房屋稅 1/6 逐層計算</td>' +
           '<td>設算租賃收入、合夥前提、親友持有稅與售屋規劃都要先確認</td>' +
           '<td>代收信件、行業限制、開票／銀行實務與實際營業場所需個案確認</td>' +
           '<td>土地使用分區與建築法使用類組需分開確認</td></tr>' +
       '</tbody></table></div>' +
-      '<div class="sec-body" style="padding-top:10px"><p><strong>完整判斷：</strong>房屋稅與地價稅、設算租賃收入、扣繳／補充保費與售屋稅務風險，請依上方互動流程及各結果區塊逐項確認；本表只作快速比較。</p></div>' +
+      '<div class="sec-body" style="padding-top:10px"><p><strong>尚待確認：</strong>本表提到的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p><p><strong>完整判斷：</strong>104／107 年令、115 年分稅目之親屬關係比照、設算租賃收入、扣繳／補充保費與售屋稅務風險，請依上方互動流程及各結果區塊逐項確認；本表只作快速比較。</p></div>' +
   '</details>';
 }
 
 function disclaimer() {
-  return '<div class="disclaimer"><strong>使用提醒：</strong>本工具僅供初步判斷；法規依 115 年 12 月可查之官方資料核對；引用之函釋未逐則確認現行效力，如有修正或停止適用，以主管機關公告為準，' +
+  return '<div class="disclaimer"><strong>使用提醒：</strong>本工具僅供初步判斷；法規與函釋依 115 年 9 月可查之官方資料核對，' +
          '年度性數值依各自最近公告年度標示（例如租賃必要費用 43% 旁已註明所得年度）。涉及地方稅者，以地方稅務機關之認定與個案審查為準；' +
          '個案結果可能因取得時點、持有年限、設籍狀況、所有權結構與實際使用態樣而不同，辦理登記或作重大稅務決策前，' +
          '請再與會計師、記帳士或主管機關確認。</div>';
@@ -1087,7 +1222,7 @@ var QUESTIONS = {
       ? '<p>你目前在住家營業，這一題會決定是否值得把營業活動移出住家。</p>' : '';
     return '<h1 class="q-title" tabindex="-1">你的住家在未來幾年內，有沒有出售的規劃？</h1>' +
            '<div class="q-note"><p><strong>這一題的代價可能最高。</strong></p>' +
-           '<p>賣房時的房地合一稅與土地增值稅，要依各自法規與「實際使用」判斷。有稅籍登記不代表優惠一定失格，也不能拿房屋稅或地價稅的認定直接套過去；只要有售屋規劃，就應另外做交易稅檢查。</p>' + extra + '</div>' +
+           '<p>房屋稅與地價稅對特定純網路／行動型有持有稅例外，但房地合一稅與土地增值稅要依各自法規與「實際使用」重新判斷。有稅籍登記不代表交易稅優惠一定失格，也不能把持有稅例外直接套過去；只要有售屋規劃，就應另外做交易稅檢查。</p>' + extra + '<p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
            '<div class="opts opts-three">' +
              btn('q2','yes','有出售規劃') +
              btn('q2','unsure','不確定') +
@@ -1099,7 +1234,7 @@ var QUESTIONS = {
     return '<h1 class="q-title" tabindex="-1">你的業務型態，能不能把營業移出住家？</h1>' +
            '<div class="q-note">' +
              '<p>你在住家營業，而且未來可能出售，這是需要特別保守處理的組合。</p>' +
-             '<p>若能把實際營業活動移出住家，可降低住家被認定供營業使用的風險；若仍要使用住家，下一步會確認組織型態與房屋所有權人。</p>' +
+             '<p>若能把實際營業活動移出住家，可降低住家被認定供營業使用的風險；若仍要使用住家，下一步會另外檢查 104 年與 107 年兩則持有稅例外。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
            '</div>' +
            '<div class="opts">' +
              btn('q2b','yes','可以，我的業務不一定要在家做<small>例如可移至商務中心或親友處</small>') +
@@ -1109,18 +1244,38 @@ var QUESTIONS = {
 
   q3: { render: function() {
     var warn = (state.q2 === 'unsure')
-      ? '<div class="q-note"><p>你在上一題選「不確定」。自宅仍可能可行，但賣房優惠的回溯條件很長；交易稅看的是實際使用與各自法定要件，不能拿房屋稅或地價稅的認定直接推定。</p><p>在出售規劃還不明確時，選擇自宅代表你接受這個不確定性。</p></div>'
-      : '<div class="q-note-blue"><p>依你前面的回答，自宅是可行選項之一，但不是唯一選項。</p><p>若選自宅，下一步會確認組織型態與房屋所有權人。</p></div>';
+      ? '<div class="q-note"><p>你在上一題選「不確定」。自宅仍可能可行，但賣房優惠的回溯條件很長；交易稅看的是實際使用與各自法定要件，持有稅例外不能直接推定到房地合一稅或土地增值稅。</p><p>在出售規劃還不明確時，選擇自宅代表你接受這個不確定性。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>'
+      : '<div class="q-note-blue"><p>依你前面的回答，自宅是可行選項之一，但不是唯一選項。</p><p>若選自宅，下一步會先檢查純網路／行動型的持有稅例外，再看組織型態與房屋所有權人。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>';
     return '<h1 class="q-title" tabindex="-1">你想把公司設在自宅嗎？</h1>' + warn +
            '<div class="opts">' +
-             btn('q3','yes','想，我想設在自宅<small>接著確認組織型態與房屋所有權人</small>') +
+             btn('q3','yes','想，我想設在自宅<small>接著檢查營業方式與所有權條件</small>') +
              btn('q3','no','不想，我想看其他選項<small>改以親友家或商務中心設址</small>') +
            '</div>';
   }},
 
+  q3b: { render: function() {
+    var done = factsComplete();
+    return '<h1 class="q-title" tabindex="-1">先確認營業方式，再補兩個現場事實。</h1>' +
+      '<div class="q-note-blue"><p>請依實際情況回答下列項目。房屋稅會依你的回答檢查可能適用的特殊規定；地價稅最終資格仍要另外確認。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
+      '<div class="fact-mode-grid">' +
+        '<section class="fact-mode-card" aria-labelledby="mode-a-title"><div class="fact-mode-kicker">模式 A</div><div class="fact-mode-name" id="mode-a-title">網路平臺交易型</div><div class="fact-mode-desc">看的是<strong>成交／交易管道</strong>。和你用手機、平板或電腦工作無關。</div>' +
+          factGroup('f_platform','你的貨物或服務，是否每一筆交易都在網路交易平臺完成？','例如透過電商平臺、拍賣平臺等完成交易。') +
+        '</section>' +
+        '<section class="fact-mode-card" aria-labelledby="mode-b-title"><div class="fact-mode-kicker">模式 B</div><div class="fact-mode-name" id="mode-b-title">行動裝置營業型</div><div class="fact-mode-desc">看的是<strong>整個實際工作流程使用什麼工具完成</strong>。不要求交易一定在網路交易平臺成交。</div>' +
+          factGroup('f_mobile','你的實際營業工作，是否全部都是用手機或平板這類行動裝置完成？','請依實際工作方式回答，不是看理論上能不能用手機完成。') +
+        '</section>' +
+      '</div>' +
+      '<div class="fact-subsection"><div class="fact-subsection-title">再確認兩個補充事實</div><div class="fact-subsection-note">這兩題會影響例外條件是否成立，請依目前的實際狀況回答。</div>' +
+        factGroup('f_employee','你目前有沒有僱用員工？','只確認目前是否有僱用員工。','有','沒有', true, false) +
+        factGroup('f_usage','這間房子有沒有實際拿來辦公，或堆放貨品、營業設備？','只要實際拿來辦公、放貨品或放營業設備，就選「有」。','有','沒有', true, false) +
+      '</div>' +
+      '<button type="button" class="fact-next" onclick="continueFacts()" ' + (done ? '' : 'disabled') + '>繼續判斷所有權條件</button>' +
+      '<div class="fact-status">' + (done ? '兩種模式與兩個補充事實都已確認，可以繼續。' : '兩種模式與兩個補充事實都要回答，才能進入下一步。') + '</div>';
+  }},
+
   q4: { render: function() {
     return '<h1 class="q-title" tabindex="-1">你要設立的是什麼組織型態？這間住家的所有權人是誰？</h1>' +
-           '<div class="q-sub">兩組都選好之後會產生結論；若你從結果頁回來修改，原答案會保留。所有權人是誰，主要用來判斷要不要設算租賃收入；房屋稅與地價稅請看結果頁的說明。</div>' +
+           '<div class="q-sub">兩組都選好之後會產生結論；若你從結果頁回來修改，原答案會保留。這裡的所有權問題主要用於房屋稅與設算租賃收入；地價稅最終資格仍需另行確認。</div>' +
            '<div class="group-label">組織型態</div>' +
            '<div class="opts">' +
              sel('q4type','sole','獨資行號') +
@@ -1150,6 +1305,42 @@ function sel(key, val, label) {
   var selected = state[key] === val;
   return '<button type="button" class="opt' + (selected ? ' selected' : '') + '" aria-pressed="' + (selected ? 'true' : 'false') + '" onclick="pick(\'' + key + '\',\'' + val + '\')">' + label + '</button>';
 }
+function factGroup(key, title, note, yesLabel, noLabel, yesValue, noValue) {
+  yesLabel = yesLabel || '是'; noLabel = noLabel || '否';
+  if (typeof yesValue === 'undefined') yesValue = true;
+  if (typeof noValue === 'undefined') noValue = false;
+  var value = state[key];
+  function factButton(label, boolVal) {
+    var on = value === boolVal;
+    return '<button type="button" class="fact-btn" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="pickFact(\'' + key + '\',' + boolVal + ')">' + label + '</button>';
+  }
+  return '<div class="question-group"><div class="fact-title">' + title + '</div>' +
+    (note ? '<div class="q-sub" style="margin-bottom:10px;font-size:14px">' + note + '</div>' : '') +
+    '<div class="fact-actions">' + factButton(yesLabel, yesValue) + factButton(noLabel, noValue) + '</div></div>';
+}
+function pickFact(key, val) {
+  var old = state[key];
+  if (old !== null && old !== val) factsChangedSinceEntry = true;
+  if (old !== val) SY_RES_SEEN = false;
+  state[key] = val;
+  recomputeException();
+  render();
+}
+function continueFacts() {
+  if (!factsComplete()) return;
+  recomputeException();
+  var prev = state.step;
+  if (factsChangedSinceEntry && state.q4type && state.q4owner) {
+    state.step = 'q4';
+  } else {
+    state.step = resolveStep();
+  }
+  factsChangedSinceEntry = false;
+  render();
+  if (prev !== state.step) scheduleForwardScroll();
+}
+
+
 /* ══════════════════════════════════════════════
    結論
    ══════════════════════════════════════════════ */
@@ -1162,10 +1353,10 @@ var RESULTS = {
       '<details class=\"sec sec-info\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-duty">義務</span>土地使用分區與建築管理</span></summary>' +
     '<div class="sec-body">' +
-        '<p>臺北市設有營業場所預先查詢（預審）制度，辦理設立、遷址及新增營業項目登記前，' +
-        '須檢附「營業場所預先查詢系統」的查詢結果，或填寫「營業場所土地使用分區管制與建築管理規定查詢表」；未檢附時如何處理，以臺北市商業處最新公告為準。</p>' +
+        '<p>臺北市目前設有前置預審制度，辦理設立、遷址及新增營業項目登記前，' +
+        '須先以「營業場所預先查詢系統」查詢並檢附預審結果；未檢附者應補附後始續行。</p>' +
         '<p>各縣市的前置查詢與審查流程不同，請以營業所在地政府最新規定為準。' +
-        '這不等於沒有限制；違規使用依都市計畫法第 79 條可處土地或建築物所有權人、使用人或管理人 6 萬元以上 30 萬元以下罰鍰，經命改善而不改善者得按次處罰，' +
+        '這不等於沒有限制；違規使用依都市計畫法第 79 條可連續裁處 6 萬元以上 30 萬元以下罰鍰，' +
         '並得停止供水供電。</p>' +
         '<p>設址前建議向所在地政府的都計、建管單位查詢，' +
         '特別是餐飲、特許等有行業別限制的營業項目。</p>' +
@@ -1173,7 +1364,7 @@ var RESULTS = {
       '<details class=\"sec sec-info\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>若這個場所是承租的</span></summary>' +
     '<div class="sec-body">' +
-        '<p>設立登記時可以附租賃契約影本代替建物所有權人同意書；不論附哪一種，你有給付租金，房東的租賃所得就會因憑單申報被國稅局掌握，' +
+        '<p>設立登記時須檢附租賃契約，房東的租賃所得會因此被掌握，' +
         '你也要依規定辦理扣繳與憑單申報，詳見下方說明。</p>' +
       '</div></details>' +
       leaseTax() + grossUpNote() + fullTable() + disclaimer();
@@ -1182,7 +1373,7 @@ var RESULTS = {
   B: function() {
     var lead = isHomeOffice()
       ? '你在住家營業，設立的是獨資行號，房屋所有權人為本人、配偶或直系親屬。' +
-        '這個組合免設算租金收入；房屋稅與地價稅會不會改變，請看下方「地雷一」，售屋稅務風險則仍須另外評估。'
+        '這個組合免設算租金收入；持有稅是否可維持住家用稅率，還要看下方「持有稅例外說明」，售屋稅務風險則仍須另外評估。'
       : '你選擇設在自宅，設立的是獨資行號，房屋所有權人為本人、配偶或直系親屬。' +
         '這個組合可以設在自宅，並免設算租金收入。';
     return head('結論 B', '設址自宅，免設算租金收入', lead) +
@@ -1206,15 +1397,14 @@ var RESULTS = {
         '<strong>出資比例或約定分配盈餘的比例</strong>認定，' +
         '不是按房屋的實際使用面積切割。' +
         '<span class="src">（財政部 81 年台財稅第 810824816 號函）</span></p>' +
-      '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
       '</div></details>' +
-      homeNextSteps() + landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
+      residentialExceptionBlock() + relationshipTaxNote() + homeNextSteps() + landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
   },
 
   C: function() {
     var lead = isHomeOffice()
       ? '你在住家營業，但組織型態或所有權人條件不符合免設算的例外，' +
-        '依目前條件，這個組合需設算或依規定計算租賃收入；房屋稅與地價稅會不會改變，請看下方「地雷一」，售屋稅務風險仍須另外評估。'
+        '依目前條件，這個組合需設算或依規定計算租賃收入；持有稅是否有例外要另看營業方式與所有權條件，售屋稅務風險仍須另外評估。'
       : '你選擇設在自宅。但你的組織型態或所有權人條件不符合免設算的例外，' +
         '依目前條件，這個組合需設算或依規定計算租賃收入。';
     return head('結論 C', '設址自宅，需設算／計算租賃收入', lead) +
@@ -1227,7 +1417,7 @@ var RESULTS = {
         '詳見下方說明。兩條路的稅務效果不同，建議與記帳士討論哪一種對你有利。</p>' +
       '</div></details>' +
       leaseTax('若改為有償租約：扣繳與申報') + grossUpNote() +
-      homeNextSteps() + landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
+      residentialExceptionBlock() + relationshipTaxNote() + homeNextSteps() + landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
   },
 
   H: function() {
@@ -1235,14 +1425,14 @@ var RESULTS = {
       ? '你在承租的住家營業，房東是第三人。你的關鍵問題不是設算租金，而是房東是否同意。'
       : '你想設在自己承租的住家，房東是第三人。你的關鍵問題不是設算租金，而是房東是否同意。';
     return head('結論 H', '承租住家設址，關鍵在房東同意', lead) +
-      homeOfficeBlock() + tenantHoldingTaxBlock() +
+      homeOfficeBlock() + tenantExceptionBlock() + relationshipTaxNote() +
       '<details class=\"sec sec-warn\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-duty">義務</span>你真正要處理的三件事</span></summary>' +
     '<div class="sec-body">' +
         '<div class="item">' +
           '<div class="item-h red">一、房東同意與否是前提</div>' +
           '<div class="item-b">' +
-            '<p>設立登記時要附租賃契約影本或建物所有權人同意書，都需要房東配合；而你給付租金要申報憑單，房東的租賃所得會因此被國稅局掌握。' +
+            '<p>設立登記須檢附租賃契約，租約一送出，房東的租賃所得就會被國稅局掌握。' +
             '許多房東因此不願意讓房客設立公司登記。</p>' +
             '<p>設算租金是房屋所有權人的問題，你本來就有實際給付租金，' +
             '所以那一塊不在你身上；但扣繳、補充保費與憑單申報這些義務，' +
@@ -1259,7 +1449,7 @@ var RESULTS = {
           '</div>' +
         '</div>' +
         '<div class="item">' +
-          '<div class="item-h red">三、房東的稅負可能因此改變，細節請他自己確認</div>' +
+          '<div class="item-h red">三、房東的稅負會因此改變，但細節請他自己確認</div>' +
           '<div class="item-b">' +
             '<p>先說清楚一件事：租金收入本來就應該申報，' +
             '設址不會憑空生出新的所得。改變的是「較容易被掌握」' +
@@ -1310,13 +1500,12 @@ var RESULTS = {
           '<div class="item-b">' +
           '<p>沒有建物所有權狀或登記謄本，但不代表一定不能辦。</p>' +
           '<p>未辦理建物所有權登記者，所有權人之認定以房屋稅籍登載之納稅義務人為準；' +
-          '77 年 4 月 29 日平均地權條例施行細則修正生效前已完成建築的老舊房屋，於認定基地時，得以「房屋基地坐落申明書」代替建築改良物證明文件。' +
-          '<span class="src">（財政部「適用自用住宅用地稅率課徵地價稅認定原則」；這是地價稅自用住宅用地的認定規定，辦理公司登記時能否以這些文件代替，請先向登記機關確認）</span></p>' +
+          '老舊房屋於認定基地時，得以「房屋基地坐落申明書」代替建築改良物證明文件。' +
+          '<span class="src">（財政部「適用自用住宅用地稅率課徵地價稅認定原則」）</span></p>' +
           '<p>實務上可備妥房屋稅籍證明、房屋稅單等替代文件，' +
           '但仍須個案確認能否通過登記與都計建管查詢。</p>' +
           '</div>' +
         '</div>' +
-      '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
       '</div></details>' +
       '<details class=\"sec sec-info\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>建議的下一步</span></summary>' +
@@ -1326,7 +1515,7 @@ var RESULTS = {
         '<p>你仍可以先看下方的三條地雷與完整比較，' +
         '了解設址自宅共通的風險，再與專業人員討論你的個案。</p>' +
       '</div></details>' +
-      landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
+      residentialExceptionBlock() + relationshipTaxNote() + landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
   },
 
   D: function() {
@@ -1341,9 +1530,9 @@ var RESULTS = {
             '<p><strong>公司：</strong>公司屬法人，即使屋主是股東／負責人本人或親屬，無償供公司使用仍須設算。</p>' +
             '<p><strong>合夥：</strong>若房屋所有權人本身也是合夥人／執業者，81 年函才有先減除其自用部分、再就其他合夥人使用部分計算的比例規則；若所有權人不是合夥人，該減除前提不能直接套用。實際比例仍需另行計算與確認。</p>' +
           '</div></div>' +
-          '<div class="item"><div class="item-h red">二、親友的房屋稅與地價稅可能改變</div><div class="item-b">' +
-            '<p>供自住使用的房屋稅率與自用住宅用地的地價稅率，條文都要求沒有出租，也沒有供營業。親友的房子供你登記或營業後會怎麼認定，要看實際使用情形，本工具不下結論。<span class="src">（房屋稅條例第 5 條第 4 項；土地稅法第 9 條）</span></p>' +
-            '<p>請房屋與土地所有權人先拿房屋稅單與地價稅單，向所在地的地方稅稽徵機關確認。</p>' +
+          '<div class="item"><div class="item-h red">二、持有稅例外不要直接算成已取得</div><div class="item-b">' +
+            '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p><p>104 年令的房屋稅文字沒有明文限制所有權人，但目前查無足以涵蓋第三人房屋的明確官方個案資料；此情形仍需個案確認。107 年令則明文有本人／配偶／直系親屬所有的條件。</p>' +
+            '<p>地價稅最終資格仍需另行確認；請由房屋／土地所有權人拿房屋稅單與地價稅單向地方稅務局確認。</p>' +
           '</div></div>' +
           '<div class="item"><div class="item-h red">三、賣房風險看實際使用，不是只看登記</div><div class="item-b">' +
             '<p>如果親友未來要出售，房地合一稅與土地增值稅要依住宅實際是否供營業使用、回溯期間與其他法定要件分開判斷。土地增值稅甚至有部分使用按比例課徵的官方函釋，因此不要把「設址」直接講成全部優惠必然失格，也不要保證一定安全。</p>' +
@@ -1351,9 +1540,8 @@ var RESULTS = {
           '<div class="item"><div class="item-h red">四、人情成本與有償租約要先說清楚</div><div class="item-b">' +
             '<p>若有約定租金並實際給付，會改走實際租賃所得、扣繳與憑單申報。若只是無償提供，也要把可能的設算租賃所得與持有稅影響先告知親友，避免事後才補償。</p>' +
           '</div></div>' +
-        '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
-      '</div></details>' +
-      leaseTax('若有約定租金：扣繳與申報') + grossUpNote() +
+        '</div></details>' +
+      relationshipTaxNote() + leaseTax('若有約定租金：扣繳與申報') + grossUpNote() +
       zoningNote() + fullTable() + disclaimer();
   },
 
@@ -1378,7 +1566,7 @@ var RESULTS = {
         '<div class="item">' +
           '<div class="item-h red">三、行業別與發票限制</div>' +
           '<div class="item-b">' +
-            '<p>實務上，某些行業無法設在商務中心，例如餐飲業與特許行業。</p>' +
+            '<p>某些行業無法設在商務中心，例如餐飲業與特許行業。</p>' +
             '<p>部分國稅局轄區對商務中心地址核給的發票數量較保守，業務量大者可能不敷使用。</p>' +
             '<p><strong>這是實務觀察，並無公開的官方規定可引用，各轄區作法也不相同。</strong>若你的開票量大，設址前請直接向轄區國稅局確認。</p>' +
           '</div>' +
@@ -1444,9 +1632,11 @@ function resolveStep() {
     if (state.q2 === 'yes' || state.q2 === 'unsure') {
       if (state.q2b === null) return 'q2b';
       if (state.q2b === 'yes') return state.q5 === null ? 'q5' : (state.q5 === 'yes' ? 'D' : 'E');
+      if (!factsComplete()) return 'q3b';
       if (!state.q4type || !state.q4owner) return 'q4';
       return resultFromQ4();
     }
+    if (!factsComplete()) return 'q3b';
     if (!state.q4type || !state.q4owner) return 'q4';
     return resultFromQ4();
   }
@@ -1455,20 +1645,27 @@ function resolveStep() {
   if (state.q2 === 'yes') return state.q5 === null ? 'q5' : (state.q5 === 'yes' ? 'D' : 'E');
   if (state.q3 === null) return 'q3';
   if (state.q3 === 'no') return state.q5 === null ? 'q5' : (state.q5 === 'yes' ? 'D' : 'E');
+  if (!factsComplete()) return 'q3b';
   if (!state.q4type || !state.q4owner) return 'q4';
   return resultFromQ4();
 }
 
+function clearFacts() {
+  state.f_platform = null; state.f_mobile = null; state.f_employee = null; state.f_usage = null;
+  state.exception = null; factsChangedSinceEntry = false;
+}
 function clearStepState(id) {
-  if (id === 'q4') { state.q4type = null; state.q4owner = null; return; }
+  if (id === 'q3b') { clearFacts(); return; }
+  if (id === 'q4') { state.q4type = null; state.q4owner = null; state.exception = null; return; }
   if (id === 'q1' || id === 'q1b' || id === 'q2' || id === 'q2b' || id === 'q3' || id === 'q5') state[id] = null;
 }
 function purgeUnreachableState() {
   var reachable = progressSequence();
-  var all = ['q1','q1b','q2','q2b','q3','q4','q5'];
+  var all = ['q1','q1b','q2','q2b','q3','q3b','q4','q5'];
   for (var i = 0; i < all.length; i++) {
     if (reachable.indexOf(all[i]) < 0) clearStepState(all[i]);
   }
+  recomputeException();
 }
 function firstReachableDownstreamAfter(key) {
   var seq = progressSequence();
@@ -1499,6 +1696,7 @@ function pick(key, val) {
   var prev = state.step;
   if (state[key] !== val) SY_RES_SEEN = false;
   state[key] = val;
+  recomputeException();
   state.step = resolveStep();
   render();
   if (prev !== state.step) scheduleForwardScroll();
@@ -1510,10 +1708,12 @@ function back() {
   if (isResult) {
     if (!seq.length) return;
     state.step = seq[seq.length - 1];
+    if (state.step === 'q3b') factsChangedSinceEntry = false;
   } else {
     var idx = seq.indexOf(state.step);
     if (idx <= 0) return;
     state.step = seq[idx - 1];
+    if (state.step === 'q3b') factsChangedSinceEntry = false;
   }
   render(); window.scrollTo(0, 0);
 }
@@ -1521,6 +1721,7 @@ function back() {
 function restart() { state = blank(); SY_RES_SEEN = false; render(); window.scrollTo(0, 0); }
 
 function questionAnswered(id) {
+  if (id === 'q3b') return factsComplete();
   if (id === 'q4') return !!(state.q4type && state.q4owner);
   return state[id] !== null && typeof state[id] !== 'undefined';
 }
@@ -1531,6 +1732,7 @@ function answerSummary(id) {
     q2b:{yes:'可以移出住家',no:'必須在住家'}, q3:{yes:'設在自宅',no:'看其他選項'},
     q5:{yes:'有親友可配合',no:'沒有親友可配合'}
   };
+  if (id === 'q3b') return factsComplete() ? '兩種模式與兩項補充事實已確認' : '';
   if (id === 'q4') return state.q4type && state.q4owner ? '組織與所有權已確認' : '';
   return map[id] && map[id][state[id]] ? map[id][state[id]] : '';
 }
@@ -1544,27 +1746,28 @@ function progressSequence() {
       if (state.q2 === 'yes' || state.q2 === 'unsure') {
         seq.push('q2b');
         if (state.q2b === 'yes') seq.push('q5');
-        else if (state.q2b === 'no') seq.push('q4');
-      } else if (state.q2 === 'no') seq.push('q4');
+        else if (state.q2b === 'no') seq.push('q3b','q4');
+      } else if (state.q2 === 'no') seq.push('q3b','q4');
     }
   } else if (state.q1 === 'no') {
     seq.push('q2');
     if (state.q2 === 'yes') seq.push('q5');
     else if (state.q2 === 'no' || state.q2 === 'unsure') {
       seq.push('q3');
-      if (state.q3 === 'yes') seq.push('q4');
+      if (state.q3 === 'yes') seq.push('q3b','q4');
       else if (state.q3 === 'no') seq.push('q5');
     }
   }
   return seq;
 }
-var STEP_NAMES = {q1:'營業場所',q1b:'場所類型',q2:'售屋規劃',q2b:'營業外移',q3:'自宅設址',q4:'組織與所有權',q5:'親友設址'};
+var STEP_NAMES = {q1:'營業場所',q1b:'場所類型',q2:'售屋規劃',q2b:'營業外移',q3:'自宅設址',q3b:'營業方式',q4:'組織與所有權',q5:'親友設址'};
 function jumpToStep(id) {
   if (!questionAnswered(id)) return;
   var seq = progressSequence();
   var targetIdx = seq.indexOf(id);
   if (targetIdx < 0 || id === state.step) return;
   state.step = id;
+  if (id === 'q3b') factsChangedSinceEntry = false;
   render(); window.scrollTo(0,0);
 }
 
@@ -1581,14 +1784,14 @@ function routeTotalKnown() {
 }
 function progressLabelText(currentN, seq, isResult) {
   if (isResult) return '已完成｜本路徑共 ' + seq.length + ' 個判斷步驟';
-  return routeTotalKnown() ? ('第 ' + currentN + ' 步，共 ' + seq.length + ' 步') : ('第 ' + currentN + ' 步，最多 5 步');
+  return routeTotalKnown() ? ('第 ' + currentN + ' 步，共 ' + seq.length + ' 步') : ('第 ' + currentN + ' 步，最多 6 步');
 }
 
 function renderProgress(isResult) {
   var seq = progressSequence();
   var currentN = stepNumber();
   var known = routeTotalKnown();
-  var max = known ? Math.max(seq.length, 1) : 5;
+  var max = known ? Math.max(seq.length, 1) : 6;
   var list = document.getElementById('progressList');
   var meta = document.getElementById('sidebarMeta');
   var pct = isResult ? 100 : Math.min(100, Math.round(currentN / max * 100));
@@ -1596,7 +1799,7 @@ function renderProgress(isResult) {
 
   if (meta) meta.textContent = label;
   if (list) {
-    var ALL = ['q1','q1b','q2','q2b','q3','q4','q5'];
+    var ALL = ['q1','q1b','q2','q2b','q3','q3b','q4','q5'];
     list.innerHTML = ALL.map(function(id){
       var i = seq.indexOf(id), inSeq = i >= 0;
       var current = !isResult && id === state.step;
@@ -1666,6 +1869,7 @@ function render() {
   var syFd = document.getElementById('syFootDisc'); if (syFd) syFd.hidden = isResult;
 
   if (isResult) {
+    recomputeException();
     stage.innerHTML = RESULTS[state.step]();
     stage.insertAdjacentHTML('beforeend', '<p class="sy-video-link"><span class="sy-video-label">影片</span><a href="https://youtu.be/RXprTYFu9SE?t=1460" target="_blank" rel="noopener noreferrer">營業地址設在哪裡</a></p>'); /* 工具連到影片 V07：結果本文之後、頁末免責句之前 */
     stage.insertAdjacentHTML('beforeend', '<p class="sy-disclaimer sy-disc sy-disc-end">本工具內容僅供參考，個案以主管機關認定為準。</p>');
@@ -1684,7 +1888,7 @@ function render() {
     var n = stepNumber();
     var seqNow = progressSequence();
     var knownNow = routeTotalKnown();
-    var maxNow = knownNow ? Math.max(seqNow.length, 1) : 5;
+    var maxNow = knownNow ? Math.max(seqNow.length, 1) : 6;
     pLabel.textContent = progressLabelText(n, seqNow, false);
     pFill.style.width = Math.round(n / maxNow * 100) + '%';
     if (pBar) {
