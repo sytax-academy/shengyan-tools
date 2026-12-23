@@ -6,7 +6,7 @@
 <meta name="description" content="聖彥學堂互動工具：輸入公司類型、議案與已知日期，整理誰有權召集或決定、最晚何時通知、決議要多少人出席與同意、決議後最晚何時登記。">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light">
-<meta name="tool-version" content="resolution v0.8.4">
+<meta name="tool-version" content="resolution v0.8.5">
 <link rel="canonical" href="https://sytaxes.com/tools/resolution/">
 <meta property="og:title" content="公司決議程序與時程整理工具｜聖彥學堂">
 <meta property="og:description" content="聖彥學堂互動工具：輸入公司類型、議案與已知日期，整理誰有權召集或決定、最晚何時通知、決議要多少人出席與同意、決議後最晚何時登記。">
@@ -628,7 +628,7 @@ p.sy-video-link.sy-video-link .sy-video-note::after{content:"）"}
           <p>個別標示即「待確認」等字樣</p>
         </div>
         </details>
-        <p class="foot-meta sy-version" id="tierDecl">版本 <span class="sy-nw">v0.8.4</span>｜除個別標示者外均為已官方查證；法規如有修正，以主管機關公告為準。</p>
+        <p class="foot-meta sy-version" id="tierDecl">版本 <span class="sy-nw">v0.8.5</span>｜除個別標示者外均為已官方查證；法規如有修正，以主管機關公告為準。</p>
       </footer>
     </div>
   </main>
@@ -687,10 +687,12 @@ function pdate(k){
   if(dt.getUTCMonth()+1!==M||dt.getUTCDate()!==D) return {st:"bad",msg:"此日期不存在，請重新確認。"};
   return {st:"ok",dt:dt};
 }
+function syNormDigits(s){ var t = String(s).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).trim(); return /^\d{1,3}([,，]\d{3})+$/.test(t) ? t.replace(/[,，]/g, "") : t; } /* 全形數字轉半形、去頭尾空白；只在合法千分位時去逗號，內部空白與錯位逗號保留，由呼叫處之數字檢核判不通過（resolution 與 penalty 共用同一行，改一支須同改另一支） */
 function pnum(k){ /* 規格 v1_18 4.8 題目 5（c11）：全形數字「０」至「９」視同半形；日期欄不經此檢查 */
-  var s=v(k).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).trim().replace(/[,，]/g,"");
+  var s=syNormDigits(v(k));
   if(!s) return {st:"empty"};
   if(!/^\d+$/.test(s)) return {st:"bad",msg:"請輸入 0 以上之整數。"};
+  if(s.replace(/^0+(?=\d)/,"").length>12) return {st:"bad",msg:"請輸入 12 位數以內之整數。"};
   return {st:"ok",n:parseInt(s,10)};
 }
 
