@@ -6,7 +6,7 @@
 <meta name="description" content="公司登記地址該怎麼選？依營業場所與房屋持有情形逐題回答，整理登記地址、稅籍與住宅稅負要注意的事。">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light">
-<meta name="tool-version" content="2-1 v2.4.4">
+<meta name="tool-version" content="2-1 v2.4.5">
 <link rel="canonical" href="https://sytaxes.com/tools/2-1/">
 <meta property="og:title" content="地址登記決策工具｜聖彥學堂">
 <meta property="og:description" content="公司登記地址該怎麼選？依營業場所與房屋持有情形逐題回答，整理登記地址、稅籍與住宅稅負要注意的事。">
@@ -693,7 +693,7 @@ details.cmp > summary::before{content:"▶";content:"▶" / ""}
       <footer class="sy-foot" data-url="https://sytaxes.com/tools/2-1/">
         <p class="sy-disclaimer sy-disc" id="syFootDisc">本工具內容僅供參考，個案以主管機關認定為準。</p>
         <div class="signature"><a href="https://sytaxes.com/" target="_blank" rel="noopener noreferrer">聖彥學堂｜林彥竹會計師</a><div class="sy-book-row"><a class="sy-sig-book" href="https://sytaxes.com/contact-us/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="預約諮詢（另開新視窗）">預約諮詢<span aria-hidden="true">↗</span></a><a class="sy-all-tools" href="https://sytaxes.com/interactive-tools/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="看全部工具（另開新視窗）">看全部工具<span aria-hidden="true">↗</span></a></div></div>
-        <p class="sy-version">版本 <span class="sy-nw">v2.4.4</span>｜法規如有修正，以主管機關公告為準。</p>
+        <p class="sy-version">版本 <span class="sy-nw">v2.4.5</span>｜法規如有修正，以主管機關公告為準。</p>
       </footer>
     </div>
   </main>
@@ -803,8 +803,9 @@ function homeOfficeBlock() {
       '<p><strong>登記地址、稅籍登記與實際營業場所不是同一件事。</strong>總機構應辦理稅籍登記；其他固定營業場所如果對外營業，也應分別辦理稅籍登記。是否另辦稅籍，關鍵是該處有沒有對外銷售貨物或勞務，而不是單看你有沒有在家工作。<span class="src">（稅籍登記規則第 3 條第 3 項）</span></p>' +
       '<p><strong>房屋稅：</strong>若不符合住家用例外，住家與非住家混合使用時，非住家用部分依實際使用面積課徵，最低不得少於全部面積 1/6；多層式建築依財政部 66 年函，以每一層面積分別作 1/6 計算基準，不是用整棟總面積一次計算。若符合 104／107 年令，也只是先處理「會不會因這項營業型態改按非住家用」；能否進一步適用房屋稅 2.0 的自住較低稅率，還要另外看設籍、實際居住與家戶持有戶數。</p>' +
       '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
-      '<p><strong>地價稅：</strong>沒有房屋稅的 1/6 下限；能明確劃分時按實際使用比例認定。但 104／107 年令只處理營業使用這一層，最終能否適用自用住宅用地稅率，仍須另看既有核准、設籍、實際自住、面積與一處原則等要件，需另行確認。</p>' +
-    '</div>' +
+      '<p><strong>地價稅：</strong>沒有房屋稅的 1/6 下限；能明確劃分時按實際使用比例認定（財政部「適用自用住宅用地稅率課徵地價稅認定原則」）。但 104／107 年令只處理營業使用這一層，最終能否適用自用住宅用地稅率，仍須另看既有核准、設籍、實際自住、面積與一處原則等要件，需另行確認。</p>' +
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div>' +
   '</details>';
 }
 
@@ -838,7 +839,7 @@ function residentialExceptionBlock() {
     procedure += '<p><strong>104 年令程序：</strong>令文用語是「仍准繼續／亦准繼續」；實際申報、查核及應備文件，請依房屋與土地所在地地方稅務局要求辦理。</p>';
   }
   if (ex.matched107 && ex.ownerIsSelf) {
-    procedure += '<p><strong>107 年令程序：</strong>房屋及土地所有權人得依房屋稅條例與土地稅法規定提出申請，由地方稅務機關依個案審查；主管機關得查核實際使用情形，實務上可能現場勘查，但現勘不是令文明定的全國必經程序。</p>';
+    procedure += '<p><strong>107 年令程序：</strong>房屋及土地所有權人得依房屋稅條例與土地稅法規定提出申請，由地方稅務機關審查；令文沒有規定審查方式，實務上可能現場勘查。</p>';
   }
 
   return '<div class="q-note-blue"><p><strong>尚待確認：</strong>以下區塊引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
@@ -849,7 +850,8 @@ function residentialExceptionBlock() {
       procedure +
       '<p><strong>持有稅例外不能直接套到賣房時的稅。</strong>房地合一稅與土地增值稅要依各自法規與實際使用事實重新判斷；有稅籍登記不代表交易稅優惠一定失格，也不能反過來假設一定安全。</p>' +
       '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">官方來源｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">官方來源｜107 年令</a><a href="https://www.mof.gov.tw/house/multiplehtml/41e7424fa26e4d41905ed1800fd9fabc" target="_blank" rel="noopener noreferrer">官方來源｜房屋稅 2.0</a></div>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function tenantExceptionBlock() {
@@ -861,7 +863,8 @@ function tenantExceptionBlock() {
       '<p><strong>104 年令的房屋稅部分仍需確認。</strong>令文沒有明文限制房屋所有權人，但目前查無足以涵蓋承租第三人房屋的明確官方個案資料。請由房屋所有權人向所在地地方稅務局確認，不要把例外當成既得權，也不要自行放棄可能權益。</p>' +
       '<p><strong>地價稅最終資格仍需確認。</strong>104 年令只可能讓原已核准的自用住宅用地優惠繼續；107 的所有權條件又不成立，而自用住宅用地另有設籍、實際自住、無出租等一般要件。承租情形請由土地所有權人個案確認。</p>' +
       '<p><strong>評估時請先保守估算：</strong>不要先把任何持有稅優惠算成已經取得；取得房東同意後，再由房東與地方稅務局確認。</p>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function landmines() {
@@ -897,10 +900,11 @@ function landmine1(tag) {
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-risk">風險</span>地雷一｜房屋稅與地價稅的持有成本' + tag + '</span></summary>' +
     '<div class="sec-body"><p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' + intro +
       '<p><strong>房屋稅有法定下限。</strong>房屋同時作住家及非住家使用者，以實際使用面積分別課徵；非住家用部分課稅面積最低不得少於全部面積 <span class="num">1/6</span>。多層式建築依財政部 66 年台財稅第 33437 號函，以<strong>每一層面積</strong>分別作 1/6 計算基準；這是計算下限，不是可以選擇或申請的方案。</p>' +
-      '<p><strong>地價稅沒有 1/6 下限。</strong>能明確劃分時，可按房屋實際使用情形所占土地面積比例認定；但能不能適用自用住宅用地稅率，仍要另外符合自用住宅用地的法定要件。</p>' +
+      '<p><strong>地價稅沒有 1/6 下限。</strong>能明確劃分時，可按房屋實際使用情形所占土地面積比例認定（財政部「適用自用住宅用地稅率課徵地價稅認定原則」）；但能不能適用自用住宅用地稅率，仍要另外符合自用住宅用地的法定要件。</p>' +
       '<p><strong>104 年令是「維持」不是「創設」。</strong>若目前土地本來就不是按自用住宅用地稅率課徵，104 年令不會把它變成自用。你可以先看最近一期地價稅單，再向地方稅務局確認。</p>' +
       '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">查看官方原文｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">查看官方原文｜107 年令</a></div>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function landmine2(tag) {
@@ -908,13 +912,14 @@ function landmine2(tag) {
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-risk">重大風險</span>地雷二｜賣房稅務看「實際使用」，不是只看有沒有登記' + tag + '</span></summary>' +
     '<div class="sec-body">' +
       '<p><strong>先抓住原則：</strong>有稅籍登記，不等於房地合一稅或土地增值稅的自用優惠一定失格；反過來，也不能因為沒有明顯辦公痕跡就假設一定安全。兩個稅要依各自法規與房屋／土地的<strong>實際使用事實</strong>分開判斷。</p>' +
-      '<p><strong>房地合一稅：</strong>自住優惠要求交易前 6 年內無出租、供營業或執行業務使用等條件。現行規則有 400 萬元免稅額與超過部分 10% 的優惠，但目前<strong>查無</strong>對應函釋明確處理「只有稅籍登記、住宅實際未供營業使用」的情形，因此目前不能直接判定自住優惠一定失格或一定保留。</p>' +
-      '<div class="calc"><div>若實際使用事實導致自住優惠失格，差額可能很大</div><div>例：課稅所得 600 萬元、且其他條件符合自住</div><div>符合自住：（600 萬 − 400 萬）× 10% ＝ 20 萬元</div><div>若改按持有超過 5 年未逾 10 年稅率 20%：600 萬 × 20% ＝ 120 萬元</div><div class="gap">示意差距 100 萬元；實際仍依取得日、持有年限與事實判斷</div></div>' +
+      '<p><strong>房地合一稅：</strong>自住優惠要求交易前 6 年內無出租、供營業或執行業務使用等條件。現行規則有 400 萬元免稅額與超過部分 10% 的優惠（10% 稅率限境內居住之個人），但目前<strong>查無</strong>對應函釋明確處理「只有稅籍登記、住宅實際未供營業使用」的情形，因此目前不能直接判定自住優惠一定失格或一定保留。</p>' +
+      '<div class="calc"><div>若實際使用事實導致自住優惠失格，差額可能很大</div><div>例：境內居住之個人，課稅所得 600 萬元、且其他條件符合自住</div><div>符合自住：（600 萬 − 400 萬）× 10% ＝ 20 萬元</div><div>若改按持有超過 5 年未逾 10 年稅率 20%：600 萬 × 20% ＝ 120 萬元</div><div class="gap">示意差距 100 萬元；實際仍依取得日、持有年限與事實判斷</div></div>' +
       '<p><strong>土地增值稅：</strong>一般性的證據邊界應看財政部 75 年台財稅第 7553304 號函：原供營業使用者，以註銷／變更登記為原則，也可提出其他確切證明，由稽徵機關認定出售前 1 年確無出租或營業。部分自用、部分非自用且能明確劃分時，89 年函亦支持按實際使用比例處理。74 年台財稅第 16262 號函是魚市場魚貨承銷人／消費市場魚販的特定個案，只作窄例示，不作一般性判準。</p>' +
       '<p>一生一次的自用住宅用地優惠仍有出售前 1 年內未供營業使用或出租等要件；一生一屋另有更長期間與其他限制。重點仍是實際使用與各項法定條件，而不是看到登記資料就直接下結論。</p>' +
       '<p><strong>所以正確做法：</strong>如果未來可能出售，請保留能證明住宅實際使用情形的資料，出售前再由會計師依房地合一稅與土地增值稅各自規則檢查，不要把 104／107 年持有稅例外直接套過去。</p>' +
       '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL002321" target="_blank" rel="noopener noreferrer">官方來源｜75 年台財稅第 7553304 號函</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL002841" target="_blank" rel="noopener noreferrer">官方來源｜89 年台財稅第 0890450770 號函</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL002305" target="_blank" rel="noopener noreferrer">窄例示｜74 年魚販個案函</a></div>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function landmine3(tag) {
@@ -943,7 +948,9 @@ function restoreDuty() {
       '<p>另請注意，房屋實際使用情形變更、或戶籍遷出導致不再符合自住條件時，' +
       '所有權人應主動申報調整，逾期可能被補稅甚至處罰。' +
       '把這件事寫進你的退場清單，不要等稅單來了才發現。</p>' +
-    '</div>' +
+      '<p><strong>日後若要出售，改回住家用也是證據。</strong>出售原供營業用的土地時，若房屋已依房屋稅條例第 7 條申報改為自住使用，經稽徵機關核准按住家用稅率課徵房屋稅，且查明沒有出租，該土地應視為無供營業用。但土地增值稅的自用住宅用地稅率，另要求出售前 1 年內未曾供營業使用或出租，並須符合其他法定要件，改回住家用的時點要算進去。<span class="src">（財政部 75/06/25 台財稅第 7553304 號函第 3 點；土地稅法第 34 條第 2 項）</span></p>' +
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div>' +
   '</details>';
 }
 
@@ -955,11 +962,11 @@ function zoningNote() {
     '<div class="sec-body">' +
     '<p>住宅區能不能供營業使用，受土地使用分區管制與建築管理規定限制，' +
     '這與稅務是兩件不同的事，兩邊都要過。</p>' +
-    '<p>臺北市目前設有前置預審制度，辦理設立、遷址及新增營業項目登記前，' +
-    '須先以「營業場所預先查詢系統」查詢並檢附預審結果；未檢附者，依官方程序應<strong>補附後始續行</strong>，不是直接定性為永久不予受理。</p>' +
+    '<p>臺北市設有營業場所預先查詢（預審）制度，辦理設立、遷址及新增營業項目登記前，' +
+    '須檢附「營業場所預先查詢系統」的查詢結果，或填寫「營業場所土地使用分區管制與建築管理規定查詢表」；未檢附時如何處理，以臺北市商業處最新公告為準。</p>' +
     '<p><strong>臺北「住宅為主兼辦公室」：</strong>特定分區如依此程序申請，官方要求另附切結書與土地使用分區證明，且住宅實際使用比例須超過 3/5、辦公室小於 2/5；是否適用仍以臺北市最新預審公告與個案查詢結果為準。</p>' +
     '<p>各縣市的前置查詢與審查流程不同，請以營業所在地政府最新規定為準。' +
-    '這不等於沒有限制；違規使用依都市計畫法第 79 條可連續裁處 6 萬元以上 30 萬元以下罰鍰，' +
+    '這不等於沒有限制；違規使用依都市計畫法第 79 條可處土地或建築物所有權人、使用人或管理人 6 萬元以上 30 萬元以下罰鍰，經命改善而不改善者得按次處罰，' +
     '並得停止供水供電。</p>' +
     '<p><strong>建築管理是另一條獨立軸線：</strong>土地使用分區合法，不代表建築物的使用類組當然合法。建築法第 73 條涉及建築物依核定用途使用及變更使用；第 91 條另有違規使用的處罰規定。設址前應同步核對使用執照／建物用途與建築管理要求。</p>' +
     '<p>設址前建議向所在地政府的都計、建管單位查詢。</p>' +
@@ -997,7 +1004,8 @@ function homeNextSteps() {
       '<p><strong>二、若要主張 104／107 年例外，依對應程序詢問地方稅務局。</strong>104 的申報／查核方式依所在地要求；107 則由房屋及土地所有權人依法提出申請。</p>' +
       '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">查看官方原文｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">查看官方原文｜107 年令</a></div>' +
       '<p><strong>三、有售屋規劃時另做交易稅檢查。</strong>房地合一與土地增值稅看實際使用與各自條件，不能把持有稅例外直接套用。</p>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function altHint() {
@@ -1012,14 +1020,15 @@ function altHint() {
 /* 設算租金（無實際給付時） */
 function relationshipTaxNote() {
   return '<details class="sec sec-info">' +
-    '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>115 年親屬關係比照要分稅目看</span></summary>' +
+    '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>115 年同性婚姻關係之親屬比照要分稅目看</span></summary>' +
     '<div class="sec-body">' +
       '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
-      '<p>115 年 7 月 23 日台財稅字第 11504562700 號令的比照範圍是<strong>稅目限定</strong>，不能做成全域關係規則。</p>' +
+      '<p>115 年 7 月 23 日台財稅字第 11504562700 號令，是讓成立同性婚姻關係的一方，與對方的直系血親及其配偶比照直系親屬（使用牌照稅另就二親等以內血親及其配偶比照），適用特定稅目的規定；比照範圍是<strong>稅目限定</strong>，不能做成全域關係規則。</p>' +
       '<p><strong>房屋稅自住與土地稅法特定自用／重購規則：</strong>新令有明示比照範圍，依該令射程處理。</p>' +
       '<p><strong>107 年令：</strong>115 年新令未把 107 年令列入，不自行擴張；若你的關係認定需靠該新令，這一段請向地方稅務局個案確認。</p>' +
       '<p><strong>所得稅設算租賃收入的「他人」：</strong>115 年新令未擴張到所得稅法第 14 條／施行細則第 16 條，因此不能把同一套關係比照直接套到設算租賃收入。</p>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function imputedRent() {
@@ -1033,7 +1042,8 @@ function imputedRent() {
       '<p><strong>合夥：</strong>若<strong>房屋所有權人本身也是合夥人／執業者</strong>，財政部 81 年函允許先減除其自用部分，再就供其他合夥人使用部分計算；自用部分可按出資比例或約定分配盈餘比例認定。若所有權人本身不是合夥人，這個「自用部分」前提不能直接套用，仍需個案確認。實際比例需另行計算；評估成本時先以「需要設算／需要計算」處理。</p>' +
       '<p><strong>設算租賃收入不等於公司真的有付租金。</strong>沒有實際給付時，公司端原則上沒有租金扣繳；若有代付屋主稅捐或其他固定對價，則要重新判斷是否視同租金。</p>' +
       '<div class="official-links"><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/taxation-scope/which-income/xz6kvJ3" target="_blank" rel="noopener noreferrer">官方來源｜無償供公司使用</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL006390" target="_blank" rel="noopener noreferrer">官方來源｜合夥比例規則</a></div>' +
-    '</div></details>';
+    '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 function leaseTax(title) {
@@ -1042,7 +1052,7 @@ function leaseTax(title) {
     '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-duty">義務</span>' + (title || '有實際給付租金：扣繳與申報') + '</span></summary>' +
     '<div class="sec-body">' +
 
-    '<p>辦理設立登記時須檢附房屋租賃契約，租約送出後房東的租賃所得就被掌握了。' +
+    '<p>辦理設立登記時，承租的場所可以附房屋租賃契約影本，代替建物所有權人同意書。不論附哪一種，只要你有給付租金，就要依規定申報憑單（達扣繳門檻者並應扣繳），房東的租賃所得會因此被國稅局掌握。' +
     '下列租賃所得與扣繳示例有身分前提，請先看各段標示。</p>' +
 
     '<p><strong>租賃所得怎麼算｜年度資料：</strong>房東如未提出必要損耗及費用的證明，' +
@@ -1052,9 +1062,9 @@ function leaseTax(title) {
     '<p>房東亦得檢附憑證核實列報，57% 不是唯一算法，而是未核實列舉時的部頒標準。' +
     '另收有押金者，須按規定利率設算租賃收入一併申報。</p>' +
 
-    '<div class="q-note-blue" style="margin-top:12px"><p><strong>以下 10%／2.11%／12.11% 試算只適用於三個條件同時成立：</strong>房東是中華民國境內居住之個人、屬適用補充保費的健保保險對象，而且沒有免扣取事由。</p><p>若房東是非居住者、非適用補充保費對象、營利事業／法人，或有其他免扣取情形，請不要套用下列示例，先向會計師、記帳士或主管機關確認。</p><p>另外還有一個金額前提：單次給付租金超過 1,000 萬元時，補充保費只算到 1,000 萬元為止，12.11% 合計與「稅費負擔與租金換算」區塊的換算公式都不能直接套用。</p></div>' +
-    '<p><strong>在上述適用前提下，扣繳與補充保費的門檻不同</strong>：單次給付租金超過 2 萬元，' +
-    '須代扣繳 <span class="num">10%</span> 的租賃所得稅；單次給付達到 2 萬元，' +
+    '<div class="q-note-blue" style="margin-top:12px"><p><strong>以下 10%／2.11%／12.11% 試算只適用於三個條件同時成立：</strong>房東是中華民國境內居住之個人、屬適用補充保費的健保保險對象，而且沒有免扣取事由。</p><p>若房東是非居住者、非適用補充保費對象、營利事業／法人，或有其他免扣取情形，請不要套用下列示例，先向會計師、記帳士或主管機關確認。</p><p>另外還有一個金額前提：單次給付租金超過 1,000 萬元時，補充保費只算到 1,000 萬元為止，12.11% 合計與「稅費負擔與租金換算」區塊的換算公式都不能直接套用。</p><p>免扣補充保費的常見情形：房東是健保第五類被保險人（低收入戶成員），或沒有投保資格、已喪失投保資格，這筆租金的補充保費全部免扣；房東是中低收入戶成員、中低收入老人、領取身心障礙生活補助費者等，單次給付租金未達勞動部公告之最低工資時，免扣補充保費。房東要在收租前提出證明文件（沒有投保資格或已喪失投保資格者為主動告知，由你向健保署確認）。免扣補充保費，不等於免扣繳所得稅；房東是境內居住之個人，而且每次應扣繳的稅額超過 2,000 元時，仍應扣繳 10%。<span class="src">（全民健康保險扣取及繳納補充保險費辦法第 4 條第 2 項第 5、6、8 款、第 5 條第 1 項；最低工資法第 18 條）</span></p></div>' +
+    '<p><strong>在上述適用前提下，扣繳與補充保費的門檻不同</strong>：每次應扣繳的稅額超過 2,000 元才須代扣繳；' +
+    '租金扣繳率為 <span class="num">10%</span>，所以單次給付租金 2 萬元以下不必扣繳；超過 2 萬元時，以算出的稅額是否超過 2,000 元為準（只超過 2 萬元幾元時，稅額元以下如何處理，請向國稅局確認）；單次給付達到 2 萬元，' +
     '須扣取 <span class="num">2.11%</span> 的補充保險費，' +
     '兩者都要扣、而且單次給付不超過 1,000 萬元時，合計 <span class="num">12.11%</span>。</p>' +
     '<p><strong>補充保費有單次上限</strong>：單次給付超過 1,000 萬元的部分，免扣補充保費，也就是補充保費最多以 1,000 萬元計算。<span class="src">（全民健康保險法第 31 條第 1 項但書；全民健康保險扣取及繳納補充保險費辦法第 4 條第 2 項第 1 款）</span></p>' +
@@ -1077,7 +1087,10 @@ function leaseTax(title) {
 
     '<p><strong>兩個繳納期限不一樣</strong>：扣繳稅款於次月 10 日前繳納' +
     '<span class="src">（所得稅法第 92 條）</span>；補充保費於給付日之次月底前繳納' +
-    '<span class="src">（全民健康保險法）</span>。兩者另均須於次年 1 月底前辦理申報。</p>' +
+    '<span class="src">（全民健康保險法第 31 條第 1 項）</span>。兩者另須於次年 1 月底前辦理申報；1 月遇連續 3 日以上國定假日（例如春節在 1 月）時，延長至 2 月 5 日，' +
+    '這是法條明定，看當年 1 月的假日就能判斷，不必另等公告。公司或行號解散、廢止、合併或轉讓時，不等到次年：扣繳憑單應隨時填發，並於 10 日內向國稅局申報（所得稅法另把事業「變更」也列在內，是否屬於這種變更，請向國稅局確認）；已扣取的補充保費，應於 10 日內向健保署填報扣費明細。' +
+    '補充保費如果每次繳納時已用電子媒體一併填報扣費明細，可以不必再於次年 1 月底前彙報。' +
+    '<span class="src">（所得稅法第 92 條第 1 項；全民健康保險扣取及繳納補充保險費辦法第 10 條第 1 項、第 3 項）</span></p>' +
 
     '<p><strong>115 年度要注意扣繳義務人已經換人。</strong>' +
     '114 年 1 月 1 日起，事業給付所得的扣繳義務人由「事業負責人」改為「事業本身」。' +
@@ -1085,8 +1098,9 @@ function leaseTax(title) {
     '<p>申報時扣繳義務人欄應填公司名稱而非負責人姓名，' +
     '違反規定的處罰對象也隨之由負責人個人改為公司。</p>' +
     '<p><span class="num">免扣繳不等於免申報。</span>租金未達門檻而未扣繳者，' +
-    '仍應於每年 1 月底前列單申報，並於 2 月 10 日前填發免扣繳憑單，' +
-    '未依限申報有罰鍰。<span class="src">（所得稅法第 89 條第 3 項）</span></p>' +
+    '仍應於每年 1 月底前列單申報（遇前述延長時至 2 月 5 日），並於 2 月 10 日前（遇前述延長時至 2 月 15 日）填發免扣繳憑單' +
+    '（已依限申報者，依所得稅法第 94 條之 1 在一定條件下得免填發，條件以國稅局說明為準，不確定時仍應填發；房東要求時仍應填發）。公司或行號有解散、廢止、合併、轉讓或變更時，不等到次年，應隨時填發免扣繳憑單，並於 10 日內列單申報。' +
+    '未依限申報有罰鍰。<span class="src">（所得稅法第 89 條第 3 項、第 94 條之 1）</span></p>' +
 
     '<p><span class="num">提醒：</span>打 AB 約將租約金額壓在 2 萬元以下以規避扣繳，' +
     '是違法行為，非常不建議。而且如上所述，就算金額真的低於門檻，' +
@@ -1109,10 +1123,10 @@ function grossUpNote() {
     '簽約前務必確認雙方講的是哪一個。</p>' +
     '<p>租賃雙方可以約定由承租人負擔扣繳稅款與補充保費，這在實務上很常見，' +
     '本身沒有問題。</p>' +
-    '<p>但要注意：由承租人代出租人負擔的稅費，視同租金，' +
-    '應併入給付租金計算給付總額後辦理扣繳與憑單申報。' +
-    '<span class="src">（財政部 48 年台財稅發第 01035 號令。' +
-    '補充保費部分之處理依國稅局實務見解，非該令文字）</span></p>' +
+    '<p>但要注意：承租人代出租人負擔的稅費，實際就是租金的一部分；' +
+    '本工具據此認為，應併入給付租金計算給付總額後辦理扣繳與憑單申報。' +
+    '<span class="src">（財政部 48 年台財稅發第 01035 號令；併入給付總額辦理扣繳為本工具依該令與所得稅法第 88 條之推論，非該令文字；' +
+    '承租人代負擔之補充保費是否併入計算，本工具未查得官方出處，請向健保署確認）</span></p>' +
     '<p>換句話說，你不能一邊讓房東實收約定金額、一邊只按實收金額扣繳，' +
     '那會構成短漏扣繳。正確做法是先把給付總額換算出來：</p>' +
     '<p>這個換算公式只適用於兩項都要扣、而且換算出來的租約金額（也就是單次給付）不超過 1,000 萬元的情形；要用換算出來的租約金額判斷，不是用房東實收判斷。超過時補充保費只算到 1,000 萬元，公式不同，請個案試算。</p>' +
@@ -1124,6 +1138,7 @@ function grossUpNote() {
       '<div>補充保費　34,133 × 2.11% ≒ 720 元</div>' +
       '<div class="gap">你總支出 34,133 元，房東實收 30,000 元</div>' +
     '</div>' +
+    '<p>換算結果有小數時，租約金額取整數後，請再用這個金額分別算一次扣繳稅額與補充保費，確認房東實收是否剛好是約定的金額；不合時把租約金額加減 1 元再算。</p>' +
     '<div class="calc">' +
       '<div><strong>兩個情境並排比較</strong></div>' +
       '<div>情境一　租約 30,000 → 你總支出 30,000，房東實收 26,367</div>' +
@@ -1136,7 +1151,8 @@ function grossUpNote() {
     '<p>不過講白一點，這個換算實務上很麻煩，' +
     '最後到底怎麼算、稅費由誰吸收，還是看你和房東怎麼談。' +
     '上面說的是應該怎麼做，簽約前建議與你的記帳士確認實際處理方式。</p>' +
-  '</div></details>';
+  '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>';
 }
 
 /* 商務中心租金的特別提醒 */
@@ -1181,17 +1197,17 @@ function fullTable() {
           '<td>有可信任且願意理解稅務影響的親友</td>' +
           '<td>沒有固定場所、重視住家隱私時的常見選項</td><td>有實體營業需求</td></tr>' +
         '<tr><th>主要注意事項</th>' +
-          '<td class="hl">持有稅例外與交易稅分開判斷；多層建築房屋稅 1/6 逐層計算</td>' +
+          '<td class="hl">持有稅例外與交易稅分開判斷；混合使用時，非住家用部分之房屋稅課稅面積不得少於全部面積 1/6，多層建築以每層面積分別計算</td>' +
           '<td>設算租賃收入、合夥前提、親友持有稅與售屋規劃都要先確認</td>' +
           '<td>代收信件、行業限制、開票／銀行實務與實際營業場所需個案確認</td>' +
           '<td>土地使用分區與建築法使用類組需分開確認</td></tr>' +
       '</tbody></table></div>' +
-      '<div class="sec-body" style="padding-top:10px"><p><strong>尚待確認：</strong>本表提到的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p><p><strong>完整判斷：</strong>104／107 年令、115 年分稅目之親屬關係比照、設算租賃收入、扣繳／補充保費與售屋稅務風險，請依上方互動流程及各結果區塊逐項確認；本表只作快速比較。</p></div>' +
+      '<div class="sec-body" style="padding-top:10px"><p><strong>尚待確認：</strong>本表提到的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p><p><strong>完整判斷：</strong>104／107 年令、115 年同性婚姻關係之親屬分稅目比照、設算租賃收入、扣繳／補充保費與售屋稅務風險，請依上方互動流程及各結果區塊逐項確認；本表只作快速比較。</p></div>' +
   '</details>';
 }
 
 function disclaimer() {
-  return '<div class="disclaimer"><strong>使用提醒：</strong>本工具僅供初步判斷；法規與函釋依 115 年 9 月可查之官方資料核對，' +
+  return '<div class="disclaimer"><strong>使用提醒：</strong>本工具僅供初步判斷；法規依 116 年 1 月可查之官方資料核對；引用之函釋未逐則確認現行效力，如有修正或停止適用，以主管機關公告為準，' +
          '年度性數值依各自最近公告年度標示（例如租賃必要費用 43% 旁已註明所得年度）。涉及地方稅者，以地方稅務機關之認定與個案審查為準；' +
          '個案結果可能因取得時點、持有年限、設籍狀況、所有權結構與實際使用態樣而不同，辦理登記或作重大稅務決策前，' +
          '請再與會計師、記帳士或主管機關確認。</div>';
@@ -1353,10 +1369,10 @@ var RESULTS = {
       '<details class=\"sec sec-info\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-duty">義務</span>土地使用分區與建築管理</span></summary>' +
     '<div class="sec-body">' +
-        '<p>臺北市目前設有前置預審制度，辦理設立、遷址及新增營業項目登記前，' +
-        '須先以「營業場所預先查詢系統」查詢並檢附預審結果；未檢附者應補附後始續行。</p>' +
+        '<p>臺北市設有營業場所預先查詢（預審）制度，辦理設立、遷址及新增營業項目登記前，' +
+        '須檢附「營業場所預先查詢系統」的查詢結果，或填寫「營業場所土地使用分區管制與建築管理規定查詢表」；未檢附時如何處理，以臺北市商業處最新公告為準。</p>' +
         '<p>各縣市的前置查詢與審查流程不同，請以營業所在地政府最新規定為準。' +
-        '這不等於沒有限制；違規使用依都市計畫法第 79 條可連續裁處 6 萬元以上 30 萬元以下罰鍰，' +
+        '這不等於沒有限制；違規使用依都市計畫法第 79 條可處土地或建築物所有權人、使用人或管理人 6 萬元以上 30 萬元以下罰鍰，經命改善而不改善者得按次處罰，' +
         '並得停止供水供電。</p>' +
         '<p>設址前建議向所在地政府的都計、建管單位查詢，' +
         '特別是餐飲、特許等有行業別限制的營業項目。</p>' +
@@ -1364,7 +1380,7 @@ var RESULTS = {
       '<details class=\"sec sec-info\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>若這個場所是承租的</span></summary>' +
     '<div class="sec-body">' +
-        '<p>設立登記時須檢附租賃契約，房東的租賃所得會因此被掌握，' +
+        '<p>設立登記時可以附租賃契約影本代替建物所有權人同意書；不論附哪一種，你有給付租金，房東的租賃所得就會因憑單申報被國稅局掌握，' +
         '你也要依規定辦理扣繳與憑單申報，詳見下方說明。</p>' +
       '</div></details>' +
       leaseTax() + grossUpNote() + fullTable() + disclaimer();
@@ -1397,6 +1413,7 @@ var RESULTS = {
         '<strong>出資比例或約定分配盈餘的比例</strong>認定，' +
         '不是按房屋的實際使用面積切割。' +
         '<span class="src">（財政部 81 年台財稅第 810824816 號函）</span></p>' +
+      '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
       '</div></details>' +
       residentialExceptionBlock() + relationshipTaxNote() + homeNextSteps() + landmines() + restoreDuty() + zoningNote() + altHint() + fullTable() + disclaimer();
   },
@@ -1432,7 +1449,7 @@ var RESULTS = {
         '<div class="item">' +
           '<div class="item-h red">一、房東同意與否是前提</div>' +
           '<div class="item-b">' +
-            '<p>設立登記須檢附租賃契約，租約一送出，房東的租賃所得就會被國稅局掌握。' +
+            '<p>設立登記時要附租賃契約影本或建物所有權人同意書，都需要房東配合；而你給付租金要申報憑單，房東的租賃所得會因此被國稅局掌握。' +
             '許多房東因此不願意讓房客設立公司登記。</p>' +
             '<p>設算租金是房屋所有權人的問題，你本來就有實際給付租金，' +
             '所以那一塊不在你身上；但扣繳、補充保費與憑單申報這些義務，' +
@@ -1500,12 +1517,13 @@ var RESULTS = {
           '<div class="item-b">' +
           '<p>沒有建物所有權狀或登記謄本，但不代表一定不能辦。</p>' +
           '<p>未辦理建物所有權登記者，所有權人之認定以房屋稅籍登載之納稅義務人為準；' +
-          '老舊房屋於認定基地時，得以「房屋基地坐落申明書」代替建築改良物證明文件。' +
-          '<span class="src">（財政部「適用自用住宅用地稅率課徵地價稅認定原則」）</span></p>' +
+          '77 年 4 月 29 日以前已完成建築的老舊房屋，於認定基地時，得以「房屋基地坐落申明書」代替建築改良物證明文件。' +
+          '<span class="src">（財政部「適用自用住宅用地稅率課徵地價稅認定原則」；這是地價稅自用住宅用地的認定規定，辦理公司登記時能否以這些文件代替，請先向登記機關確認）</span></p>' +
           '<p>實務上可備妥房屋稅籍證明、房屋稅單等替代文件，' +
           '但仍須個案確認能否通過登記與都計建管查詢。</p>' +
           '</div>' +
         '</div>' +
+      '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
       '</div></details>' +
       '<details class=\"sec sec-info\">' +
         '<summary><svg class=\"tri\" viewBox=\"0 0 10 12\" width=\"10\" height=\"12\" aria-hidden=\"true\"><path d=\"M1 1 L9 6 L1 11 Z\" fill=\"currentColor\"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>建議的下一步</span></summary>' +
@@ -1540,7 +1558,8 @@ var RESULTS = {
           '<div class="item"><div class="item-h red">四、人情成本與有償租約要先說清楚</div><div class="item-b">' +
             '<p>若有約定租金並實際給付，會改走實際租賃所得、扣繳與憑單申報。若只是無償提供，也要把可能的設算租賃所得與持有稅影響先告知親友，避免事後才補償。</p>' +
           '</div></div>' +
-        '</div></details>' +
+        '<p class="src">函釋未逐則確認現行效力；如有修正或停止適用，以主管機關公告為準。</p>' +
+      '</div></details>' +
       relationshipTaxNote() + leaseTax('若有約定租金：扣繳與申報') + grossUpNote() +
       zoningNote() + fullTable() + disclaimer();
   },
@@ -1566,7 +1585,7 @@ var RESULTS = {
         '<div class="item">' +
           '<div class="item-h red">三、行業別與發票限制</div>' +
           '<div class="item-b">' +
-            '<p>某些行業無法設在商務中心，例如餐飲業與特許行業。</p>' +
+            '<p>實務上，某些行業無法設在商務中心，例如餐飲業與特許行業。</p>' +
             '<p>部分國稅局轄區對商務中心地址核給的發票數量較保守，業務量大者可能不敷使用。</p>' +
             '<p><strong>這是實務觀察，並無公開的官方規定可引用，各轄區作法也不相同。</strong>若你的開票量大，設址前請直接向轄區國稅局確認。</p>' +
           '</div>' +
