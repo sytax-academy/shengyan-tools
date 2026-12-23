@@ -6,7 +6,7 @@
 <meta name="description" content="公司登記地址該怎麼選？依營業場所與房屋持有情形逐題回答，整理登記地址、稅籍與住宅稅負要注意的事。">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light">
-<meta name="tool-version" content="2-1 v2.4.3">
+<meta name="tool-version" content="2-1 v2.4.4">
 <link rel="canonical" href="https://sytaxes.com/tools/2-1/">
 <meta property="og:title" content="地址登記決策工具｜聖彥學堂">
 <meta property="og:description" content="公司登記地址該怎麼選？依營業場所與房屋持有情形逐題回答，整理登記地址、稅籍與住宅稅負要注意的事。">
@@ -693,7 +693,7 @@ details.cmp > summary::before{content:"▶";content:"▶" / ""}
       <footer class="sy-foot" data-url="https://sytaxes.com/tools/2-1/">
         <p class="sy-disclaimer sy-disc" id="syFootDisc">本工具內容僅供參考，個案以主管機關認定為準。</p>
         <div class="signature"><a href="https://sytaxes.com/" target="_blank" rel="noopener noreferrer">聖彥學堂｜林彥竹會計師</a><div class="sy-book-row"><a class="sy-sig-book" href="https://sytaxes.com/contact-us/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="預約諮詢（另開新視窗）">預約諮詢<span aria-hidden="true">↗</span></a><a class="sy-all-tools" href="https://sytaxes.com/interactive-tools/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="看全部工具（另開新視窗）">看全部工具<span aria-hidden="true">↗</span></a></div></div>
-        <p class="sy-version">版本 <span class="sy-nw">v2.4.3</span>｜法規如有修正，以主管機關公告為準。</p>
+        <p class="sy-version">版本 <span class="sy-nw">v2.4.4</span>｜法規如有修正，以主管機關公告為準。</p>
       </footer>
     </div>
   </main>
@@ -802,6 +802,7 @@ function homeOfficeBlock() {
     '<div class="sec-body">' +
       '<p><strong>登記地址、稅籍登記與實際營業場所不是同一件事。</strong>總機構應辦理稅籍登記；其他固定營業場所如果對外營業，也應分別辦理稅籍登記。是否另辦稅籍，關鍵是該處有沒有對外銷售貨物或勞務，而不是單看你有沒有在家工作。<span class="src">（稅籍登記規則第 3 條第 3 項）</span></p>' +
       '<p><strong>房屋稅：</strong>若不符合住家用例外，住家與非住家混合使用時，非住家用部分依實際使用面積課徵，最低不得少於全部面積 1/6；多層式建築依財政部 66 年函，以每一層面積分別作 1/6 計算基準，不是用整棟總面積一次計算。若符合 104／107 年令，也只是先處理「會不會因這項營業型態改按非住家用」；能否進一步適用房屋稅 2.0 的自住較低稅率，還要另外看設籍、實際居住與家戶持有戶數。</p>' +
+      '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
       '<p><strong>地價稅：</strong>沒有房屋稅的 1/6 下限；能明確劃分時按實際使用比例認定。但 104／107 年令只處理營業使用這一層，最終能否適用自用住宅用地稅率，仍須另看既有核准、設籍、實際自住、面積與一處原則等要件，需另行確認。</p>' +
     '</div>' +
   '</details>';
@@ -840,7 +841,8 @@ function residentialExceptionBlock() {
     procedure += '<p><strong>107 年令程序：</strong>房屋及土地所有權人得依房屋稅條例與土地稅法規定提出申請，由地方稅務機關依個案審查；主管機關得查核實際使用情形，實務上可能現場勘查，但現勘不是令文明定的全國必經程序。</p>';
   }
 
-  return '<details class="sec sec-ok">' +
+  return '<div class="q-note-blue"><p><strong>尚待確認：</strong>以下區塊引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
+    '<details class="sec sec-ok">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-good">例外</span>持有稅例外說明｜104／107 年令</span></summary>' +
     '<div class="sec-body"><p><strong>以下為持有稅例外說明，包含 104 年令與 107 年令。</strong></p>' + house + matched + land +
       '<div class="q-note-blue" style="margin-top:14px"><p><strong>房屋稅 2.0：住家用不等於一定是自住 1%／1.2%。</strong></p><p>104／107 年令處理的是「這項稅籍登記或營業型態會不會讓房屋改按非住家用（營業用）」；就算維持住家用分類，自住較低稅率仍要另外符合無出租或供營業使用、本人／配偶／直系親屬實際居住並設籍，以及家戶全國持有戶數等現行要件。</p></div>' +
@@ -851,7 +853,8 @@ function residentialExceptionBlock() {
 }
 
 function tenantExceptionBlock() {
-  return '<details class="sec sec-info">' +
+  return '<div class="q-note-blue"><p><strong>尚待確認：</strong>以下區塊引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
+    '<details class="sec sec-info">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>第三人房屋：107 明確不適用，104 房屋稅需個案確認</span></summary>' +
     '<div class="sec-body">' +
       '<p><strong>107 年令明確不適用。</strong>它要求房屋及土地為負責人本人、配偶或直系親屬所有；你承租的是第三人房屋，不符合這個所有權要件。</p>' +
@@ -892,7 +895,7 @@ function landmine1(tag) {
   }
   return '<details class="sec sec-warn">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-risk">風險</span>地雷一｜房屋稅與地價稅的持有成本' + tag + '</span></summary>' +
-    '<div class="sec-body">' + intro +
+    '<div class="sec-body"><p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' + intro +
       '<p><strong>房屋稅有法定下限。</strong>房屋同時作住家及非住家使用者，以實際使用面積分別課徵；非住家用部分課稅面積最低不得少於全部面積 <span class="num">1/6</span>。多層式建築依財政部 66 年台財稅第 33437 號函，以<strong>每一層面積</strong>分別作 1/6 計算基準；這是計算下限，不是可以選擇或申請的方案。</p>' +
       '<p><strong>地價稅沒有 1/6 下限。</strong>能明確劃分時，可按房屋實際使用情形所占土地面積比例認定；但能不能適用自用住宅用地稅率，仍要另外符合自用住宅用地的法定要件。</p>' +
       '<p><strong>104 年令是「維持」不是「創設」。</strong>若目前土地本來就不是按自用住宅用地稅率課徵，104 年令不會把它變成自用。你可以先看最近一期地價稅單，再向地方稅務局確認。</p>' +
@@ -989,6 +992,7 @@ function homeNextSteps() {
   return '<details class="sec sec-info">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-duty">下一步</span>把這三件事確認完，再決定是否設在住家</span></summary>' +
     '<div class="sec-body">' +
+      '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
       '<p><strong>一、找出最近一期房屋稅單與地價稅單。</strong>104 年地價稅只能維持「原經核准」的優惠；地價稅最終資格仍需另行確認。</p>' +
       '<p><strong>二、若要主張 104／107 年例外，依對應程序詢問地方稅務局。</strong>104 的申報／查核方式依所在地要求；107 則由房屋及土地所有權人依法提出申請。</p>' +
       '<div class="official-links"><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL009980" target="_blank" rel="noopener noreferrer">查看官方原文｜104 年令</a><a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL010472" target="_blank" rel="noopener noreferrer">查看官方原文｜107 年令</a></div>' +
@@ -1010,6 +1014,7 @@ function relationshipTaxNote() {
   return '<details class="sec sec-info">' +
     '<summary><svg class="tri" viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M1 1 L9 6 L1 11 Z" fill="currentColor"/></svg><span class="sec-title"><span class="tag tag-note">提醒</span>115 年親屬關係比照要分稅目看</span></summary>' +
     '<div class="sec-body">' +
+      '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
       '<p>115 年 7 月 23 日台財稅字第 11504562700 號令的比照範圍是<strong>稅目限定</strong>，不能做成全域關係規則。</p>' +
       '<p><strong>房屋稅自住與土地稅法特定自用／重購規則：</strong>新令有明示比照範圍，依該令射程處理。</p>' +
       '<p><strong>107 年令：</strong>115 年新令未把 107 年令列入，不自行擴張；若你的關係認定需靠該新令，這一段請向地方稅務局個案確認。</p>' +
@@ -1181,7 +1186,7 @@ function fullTable() {
           '<td>代收信件、行業限制、開票／銀行實務與實際營業場所需個案確認</td>' +
           '<td>土地使用分區與建築法使用類組需分開確認</td></tr>' +
       '</tbody></table></div>' +
-      '<div class="sec-body" style="padding-top:10px"><p><strong>完整判斷：</strong>104／107 年令、115 年分稅目之親屬關係比照、設算租賃收入、扣繳／補充保費與售屋稅務風險，請依上方互動流程及各結果區塊逐項確認；本表只作快速比較。</p></div>' +
+      '<div class="sec-body" style="padding-top:10px"><p><strong>尚待確認：</strong>本表提到的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p><p><strong>完整判斷：</strong>104／107 年令、115 年分稅目之親屬關係比照、設算租賃收入、扣繳／補充保費與售屋稅務風險，請依上方互動流程及各結果區塊逐項確認；本表只作快速比較。</p></div>' +
   '</details>';
 }
 
@@ -1217,7 +1222,7 @@ var QUESTIONS = {
       ? '<p>你目前在住家營業，這一題會決定是否值得把營業活動移出住家。</p>' : '';
     return '<h1 class="q-title" tabindex="-1">你的住家在未來幾年內，有沒有出售的規劃？</h1>' +
            '<div class="q-note"><p><strong>這一題的代價可能最高。</strong></p>' +
-           '<p>房屋稅與地價稅對特定純網路／行動型有持有稅例外，但房地合一稅與土地增值稅要依各自法規與「實際使用」重新判斷。有稅籍登記不代表交易稅優惠一定失格，也不能把持有稅例外直接套過去；只要有售屋規劃，就應另外做交易稅檢查。</p>' + extra + '</div>' +
+           '<p>房屋稅與地價稅對特定純網路／行動型有持有稅例外，但房地合一稅與土地增值稅要依各自法規與「實際使用」重新判斷。有稅籍登記不代表交易稅優惠一定失格，也不能把持有稅例外直接套過去；只要有售屋規劃，就應另外做交易稅檢查。</p>' + extra + '<p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
            '<div class="opts opts-three">' +
              btn('q2','yes','有出售規劃') +
              btn('q2','unsure','不確定') +
@@ -1229,7 +1234,7 @@ var QUESTIONS = {
     return '<h1 class="q-title" tabindex="-1">你的業務型態，能不能把營業移出住家？</h1>' +
            '<div class="q-note">' +
              '<p>你在住家營業，而且未來可能出售，這是需要特別保守處理的組合。</p>' +
-             '<p>若能把實際營業活動移出住家，可降低住家被認定供營業使用的風險；若仍要使用住家，下一步會另外檢查 104 年與 107 年兩則持有稅例外。</p>' +
+             '<p>若能把實際營業活動移出住家，可降低住家被認定供營業使用的風險；若仍要使用住家，下一步會另外檢查 104 年與 107 年兩則持有稅例外。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p>' +
            '</div>' +
            '<div class="opts">' +
              btn('q2b','yes','可以，我的業務不一定要在家做<small>例如可移至商務中心或親友處</small>') +
@@ -1239,8 +1244,8 @@ var QUESTIONS = {
 
   q3: { render: function() {
     var warn = (state.q2 === 'unsure')
-      ? '<div class="q-note"><p>你在上一題選「不確定」。自宅仍可能可行，但賣房優惠的回溯條件很長；交易稅看的是實際使用與各自法定要件，持有稅例外不能直接推定到房地合一稅或土地增值稅。</p><p>在出售規劃還不明確時，選擇自宅代表你接受這個不確定性。</p></div>'
-      : '<div class="q-note-blue"><p>依你前面的回答，自宅是可行選項之一，但不是唯一選項。</p><p>若選自宅，下一步會先檢查純網路／行動型的持有稅例外，再看組織型態與房屋所有權人。</p></div>';
+      ? '<div class="q-note"><p>你在上一題選「不確定」。自宅仍可能可行，但賣房優惠的回溯條件很長；交易稅看的是實際使用與各自法定要件，持有稅例外不能直接推定到房地合一稅或土地增值稅。</p><p>在出售規劃還不明確時，選擇自宅代表你接受這個不確定性。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>'
+      : '<div class="q-note-blue"><p>依你前面的回答，自宅是可行選項之一，但不是唯一選項。</p><p>若選自宅，下一步會先檢查純網路／行動型的持有稅例外，再看組織型態與房屋所有權人。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>';
     return '<h1 class="q-title" tabindex="-1">你想把公司設在自宅嗎？</h1>' + warn +
            '<div class="opts">' +
              btn('q3','yes','想，我想設在自宅<small>接著檢查營業方式與所有權條件</small>') +
@@ -1251,7 +1256,7 @@ var QUESTIONS = {
   q3b: { render: function() {
     var done = factsComplete();
     return '<h1 class="q-title" tabindex="-1">先確認營業方式，再補兩個現場事實。</h1>' +
-      '<div class="q-note-blue"><p>請依實際情況回答下列項目。房屋稅會依你的回答檢查可能適用的特殊規定；地價稅最終資格仍要另外確認。</p></div>' +
+      '<div class="q-note-blue"><p>請依實際情況回答下列項目。房屋稅會依你的回答檢查可能適用的特殊規定；地價稅最終資格仍要另外確認。</p><p><strong>尚待確認：</strong>這一題的持有稅例外所依據的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p></div>' +
       '<div class="fact-mode-grid">' +
         '<section class="fact-mode-card" aria-labelledby="mode-a-title"><div class="fact-mode-kicker">模式 A</div><div class="fact-mode-name" id="mode-a-title">網路平臺交易型</div><div class="fact-mode-desc">看的是<strong>成交／交易管道</strong>。和你用手機、平板或電腦工作無關。</div>' +
           factGroup('f_platform','你的貨物或服務，是否每一筆交易都在網路交易平臺完成？','例如透過電商平臺、拍賣平臺等完成交易。') +
@@ -1526,7 +1531,7 @@ var RESULTS = {
             '<p><strong>合夥：</strong>若房屋所有權人本身也是合夥人／執業者，81 年函才有先減除其自用部分、再就其他合夥人使用部分計算的比例規則；若所有權人不是合夥人，該減除前提不能直接套用。實際比例仍需另行計算與確認。</p>' +
           '</div></div>' +
           '<div class="item"><div class="item-h red">二、持有稅例外不要直接算成已取得</div><div class="item-b">' +
-            '<p>104 年令的房屋稅文字沒有明文限制所有權人，但目前查無足以涵蓋第三人房屋的明確官方個案資料；此情形仍需個案確認。107 年令則明文有本人／配偶／直系親屬所有的條件。</p>' +
+            '<p><strong>尚待確認：</strong>本段引用的財政部函釋（房屋稅部分），自 116 年 1 月 1 日起是否續用，要等新版法令彙編上線後才能逐則確認。使用前，請先向所在地的地方稅稽徵機關確認。</p><p>104 年令的房屋稅文字沒有明文限制所有權人，但目前查無足以涵蓋第三人房屋的明確官方個案資料；此情形仍需個案確認。107 年令則明文有本人／配偶／直系親屬所有的條件。</p>' +
             '<p>地價稅最終資格仍需另行確認；請由房屋／土地所有權人拿房屋稅單與地價稅單向地方稅務局確認。</p>' +
           '</div></div>' +
           '<div class="item"><div class="item-h red">三、賣房風險看實際使用，不是只看登記</div><div class="item-b">' +
