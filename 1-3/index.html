@@ -6,7 +6,7 @@
 <meta name="description" content="準備設立有限公司嗎？依七個步驟逐一勾選進度，查看每一步要準備什麼、哪些地方需要再確認。">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light">
-<meta name="tool-version" content="1-3 v1.5.1">
+<meta name="tool-version" content="1-3 v1.6.0">
 <link rel="canonical" href="https://sytaxes.com/tools/1-3/">
 <meta property="og:title" content="有限公司設立互動工具｜聖彥學堂">
 <meta property="og:description" content="準備設立有限公司嗎？依七個步驟逐一勾選進度，查看每一步要準備什麼、哪些地方需要再確認。">
@@ -446,7 +446,43 @@ details.basis[open]>summary::before{content:"\25BC";content:"\25BC" / ""}
 @media print{details.more summary::after,details.more[open] summary::after,details.fold>summary::before,details.fold[open]>summary::before,details.basis>summary::before,details.basis[open]>summary::before,.tip-item summary::before,.tip-item[open] summary::before{content:none!important}}
 :where(a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])){scroll-margin-block:8px}
 </style>
-</head>
+<style id="lite">.lt-done{margin-top:22px}.lt-link{font:inherit;background:none;border:0;padding:8px 0;color:var(--graphite-800);text-decoration:underline;cursor:pointer}.tool-intro{margin-bottom:10px!important;padding-bottom:0!important;border:0!important}.start-link{display:inline-block;margin-top:14px}
+.lt-h{font-size:19px!important;font-weight:700;color:var(--graphite-900);margin:28px 0 10px!important;padding:0!important;border:0!important}
+.lt-t{font-size:28px!important;line-height:1.4!important;font-weight:700;color:var(--graphite-900);margin:0 0 8px!important;letter-spacing:0;max-width:none}
+.lt-lead{font-size:17px;line-height:1.7;margin:0 0 16px;color:var(--graphite-800)}
+.lt-one{font-size:17px;line-height:1.7;margin:4px 0 12px;color:var(--graphite-800)}
+.lt-one b{color:var(--graphite-900)}
+.lt-fact{margin:0;border-top:1px solid var(--stone-300)}.lt-fact div{padding:12px 0;border-bottom:1px solid var(--stone-300)}
+.lt-fact dt{font-size:15px;color:var(--graphite-600)}.lt-fact dd{margin:2px 0 0;font-size:17px;line-height:1.6;color:var(--graphite-900)}
+.lt-fact dd b{font-weight:700}.lt-fact dd span{display:block;font-size:16px;color:var(--graphite-700)}
+.lt-steps{list-style:none;counter-reset:n;margin:0;padding:0;border-top:1px solid var(--stone-300)}
+.lt-steps li{counter-increment:n;position:relative;margin:0;padding:14px 0 14px 40px;border-bottom:1px solid var(--stone-300);font-size:16px;line-height:1.6;list-style:none}
+.lt-steps li:before{content:counter(n);position:absolute;left:4px;top:11px;font-size:20px;font-weight:700;color:var(--brass-700)}
+.lt-steps b{display:block;font-size:17px;color:var(--graphite-900)}
+.lt-steps a{display:inline-block;padding:8px 0;color:var(--graphite-800)}
+.lt-keep{margin-top:24px;padding:14px 16px;background:var(--paper-100);border:1px solid var(--stone-300);font-size:16px;line-height:1.65}
+.lt-keep b{display:block;color:var(--danger-700)}.lt-keep p{margin:0}.lt-keep p+p{margin-top:10px}
+.lt-go{margin-top:28px;padding:20px 18px;border:1px solid var(--graphite-600);background:var(--paper-0)}
+.lt-go h2{font-size:19px!important;line-height:1.5;color:var(--graphite-900);margin:0 0 4px!important;padding:0!important;border:0!important}.lt-go p{font-size:16px;margin:0 0 14px}
+.lt-main{display:block;text-align:center;background:var(--graphite-800);color:#fff!important;text-decoration:none;font-size:18px;font-weight:700;padding:13px 16px;border-radius:4px}
+.lt-main:hover{background:var(--graphite-900)}
+.lt-sub{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:8px}.lt-sub a{font-size:16px;padding:10px 0;color:var(--graphite-800)}
+details.lt-more{margin-top:28px;border:1px solid var(--stone-300);background:var(--paper-0);border-radius:0}
+details.lt-more+details.lt-more{margin-top:12px}
+.lt-more>div{padding:0 14px 14px}
+details.lt-more>summary{cursor:pointer;padding:15px 14px;font-size:17px;font-weight:700;color:var(--graphite-900);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.lt-more>summary::-webkit-details-marker{display:none}details.lt-more>summary:after{content:"展開 ＋";font-weight:400;font-size:15px;white-space:nowrap}
+details.lt-more[open]>summary:after{content:"收合 －"}
+details.lt-why{margin:0 0 18px;font-size:16px}.lt-why>summary{cursor:pointer;padding:10px 0;color:var(--graphite-600)}
+.lt-why .lt-orig{font-weight:700;margin:0 0 10px}
+.lt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--stone-300)}.lt-list li{margin:0;border-bottom:1px solid var(--stone-300);list-style:none}
+.lt-row{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 4px;background:none;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--graphite-800)}
+.lt-row:hover{background:var(--paper-100)}.lt-row i{font-style:normal;font-size:20px;font-weight:700;color:var(--brass-700);min-width:20px}
+.lt-row span{flex:1;font-size:16px;line-height:1.5}.lt-row b{display:block;font-size:17px;color:var(--graphite-900)}.lt-row em{font-style:normal}
+.lt-light{margin-top:22px;font-size:16px}.lt-light a{display:inline-block;padding:10px 0;color:var(--graphite-800);font-weight:700}
+@media(min-width:981px){.lt-t{font-size:32px!important}}
+@media print{details.lt-more:not([open])>div{display:none}}
+</style></head>
 <body>
 <div class="app-shell">
   <aside class="sidebar" aria-label="有限公司設立流程導覽">
@@ -475,14 +511,14 @@ details.basis[open]>summary::before{content:"\25BC";content:"\25BC" / ""}
         <p class="m-cur" id="mCur"></p>
         <div class="m-chips" id="mChips"></div>
       </div>
-      <section class="tool-intro" id="toolIntro"><h1 class="tool-intro-title" tabindex="-1">有限公司怎麼設立？七個步驟與要準備的文件</h1><p class="tool-intro-desc">決定開有限公司之後，每一步要準備什麼、哪些地方要再確認？</p><p class="tool-intro-desc">工具把設立程序拆成七個步驟，你可以：</p><ul class="tool-intro-list"><li>逐步勾選進度</li><li>看出哪些地方需要再確認</li></ul><p class="tool-intro-desc">勾選的是你自己的待辦清單，全部勾完不代表設立已完成。</p><p class="tool-intro-desc">適合已經決定開有限公司、準備送件的人。</p></section>
+      <section class="tool-intro" id="toolIntro"><h1 class="tool-intro-title" tabindex="-1">有限公司怎麼設立？七個步驟與要準備的文件</h1><p class="tool-intro-desc">照這七步做。點進去，看每一步要準備什麼。</p></section>
       <div id="app"></div>
       <footer class="m-footer" data-url="https://sytaxes.com/tools/1-3/">
         <button type="button" class="reset-btn" id="resetBtnM">清除勾選紀錄</button>
         <p class="sy-disclaimer on-dark sy-mt sy-disc">本工具內容僅供參考，個案以主管機關認定為準。</p>
         <div class="side-signature"><a href="https://sytaxes.com/" target="_blank" rel="noopener noreferrer">聖彥學堂｜林彥竹會計師</a><div class="sy-book-row"><a class="sy-sig-book" href="https://sytaxes.com/contact-us/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="預約諮詢（另開新視窗）">預約諮詢<span aria-hidden="true">↗</span></a><a class="sy-all-tools" href="https://sytaxes.com/interactive-tools/" target="_blank" rel="noopener noreferrer" data-sy-ext aria-label="看全部工具（另開新視窗）">看全部工具<span aria-hidden="true">↗</span></a></div></div>
-        <details class="basis"><summary>資料來源與版本說明</summary><p>法規依據擷取日：115/09/24 至 115/09/25｜已核對官方原文，不代表主管機關背書｜個別標示即「實務」「非官方」「官方來源目前不足以確認」等字樣</p></details>
-        <p class="sy-version as-of">版本 <span class="sy-nw">v1.5.1</span>｜除個別標示者外均為已官方查證；法規如有修正，以主管機關公告為準。</p>
+        <details class="basis"><summary>資料來源與版本說明</summary><p>依據資料擷取日：115/08/07 至 115/12/23｜已核對官方原文，不代表主管機關背書｜個別標示即「實務」「非官方」「官方來源目前不足以確認」等字樣</p></details>
+        <p class="sy-version as-of">版本 <span class="sy-nw">v1.6.0</span>｜除個別標示者外均為已官方查證；法規如有修正，以主管機關公告為準。</p>
       </footer>
     </div>
   </main>
@@ -515,7 +551,7 @@ var STEPS = [
    ["核准後保留期間為 6 個月，自核准日起算；屆滿前可申請延展 1 個月，以一次為限。","公司名稱及業務預查審核準則第 3 條",""],
    ["保留期間內沒有申請公司登記，預查核准就失去效力，需要重新申請。","同條第 3 項",""],
    ["業務依法令或其性質須有較長籌備期間，或完成登記前須先辦其他程序者，保留期間由經濟部公告。","同條第 2 項",""],
-   ["預查的申請人，須是將來設立登記時的股東；核准後的保留期間內，原則上不得更換申請人。","預查審核準則第 2 條第 3 項、第 4 條",""]
+   ["預查的申請人，須是將來設立登記時的股東（股東為法人者，另加列其代表人或將來指派至公司行使股東權利之代表人姓名）；核准後的保留期間內，原則上不得更換申請人。","預查審核準則第 2 條第 3 項、第 4 條",""]
   ],
   warn:{t:"營業項目需要許可時，先取得許可才能送件",b:"在營業項目代碼檢索系統查到該項目屬於許可業務時，須先向目的事業主管機關取得許可文件，才能申請公司登記。本工具不判斷你的業務是否屬於許可業務，也不判斷你能不能取得許可。",src:"公司法第 17 條第 1 項"},
   more:["預查規費見「費用參考」。","官方網站畫面與法規用語可能不完全一致，以法規用語為準。"],
@@ -530,14 +566,14 @@ var STEPS = [
   more:[],
   links:["lawCapital"]},
  {id:"s3", no:3, title:"匯入股款", nature:["official","法規要求＋實務"],
-  summary:"股東依出資額把股款匯入帳戶。重點是每一筆錢都要<b>查得到來源與金額</b>，這是會計師查核的依據。",
+  summary:"以現金出資的部分，股東依出資額把股款匯入帳戶。重點是每一筆錢都要<b>查得到來源與金額</b>，這是會計師查核的依據。",
   points:[
    ["股東繳納現金股款明細表須載明：股東姓名、股款繳納日期及金額、股款送存銀行之日期及帳戶，並附相關憑證。","會計師查核簽證公司登記資本額辦法第 3 條第 1 款",""],
    ["股款如已動用，須另附資金動用明細表說明用途；主管機關認為必要時，得要求加附主要動用憑證。","同上",""],
    ["有限公司的資本總額，應由各股東全部繳足，不得分期繳款。","公司法第 100 條",""]
   ],
-  warn:{t:"查核完成不等於股款可以退回",b:"股東繳納的股款，不得在登記後把股款發還股東或任由股東收回；違反者，公司負責人有刑事責任，並應與股東連帶賠償公司或第三人的損害。股款用於公司正常營運的支出，與發還股東是兩回事。",src:"公司法第 9 條"},
-  tip:{t:"實務提醒（法規要求與作法建議）",b:'<details class="tip-item"><summary><b>匯款</b>：建議由股東本人帳戶匯款，並保留匯款憑證。</summary><div class="tip-more">法規要求股款要能提出送存銀行的憑證（見上方重點）；由股東本人帳戶匯款是作法建議。</div></details><details class="tip-item"><summary><b>查核前</b>：建議會計師出具查核報告前，先不要動用股款。</summary><div class="tip-more">法規沒有禁止查核前動用，但股款已動用時，要另附資金動用明細表說明用途（見上方重點）。</div></details><details class="tip-item"><summary><b>發還</b>：登記前抽回股款有刑事風險，登記後發還股東是法律禁止。</summary><div class="tip-more">股款是供公司營業使用的。登記後發還股東，是公司法第 9 條明文禁止（見上方警示）。登記前把股款匯回股東（不論在會計師查核之前或之後），如果股款只是暫時借來充數、其實並未真的繳足，卻以申請文件表明收足，已有法院判決依同條「股東並未實際繳納，而以申請文件表明收足」處罰；判決也指出，借來充作股款的時間長短不影響，所以即使已送件、尚未核准，也不要把股款抽回。登記後發還是法規禁止，登記前抽回是刑事風險，兩者都不是作法建議。</div></details><details class="tip-item"><summary><b>正常支出</b>：公司設立登記後，實際發生的薪資、代墊款可以支付，但不要藉這些名義轉回股款。</summary><div class="tip-more">會計師出具查核報告，不代表公司已完成設立登記。設立登記前如動用股款支付設立所需費用，依第二則另附資金動用明細表說明用途；公司設立登記後，支付股東實際任職的薪資、歸還股東實際代墊的設立費用，屬正常營運支出，要依實際發生留存憑證，與發還股款是兩回事；不要用薪資、代墊款或借款的名義把股款轉回股東。</div></details><details class="tip-item"><summary><b>借給股東</b>：公司設立登記後，公司的資金（不只股款）不得借給股東或任何人；條文列有兩種借給公司或行號的例外。</summary><div class="tip-more">公司法第 15 條條文列出的兩種例外：一是與公司有業務往來的公司或行號，二是有短期融通資金必要的公司或行號（另有金額上限）。借給個人的借款，包括以個人身分借款的股東或負責人，不在這兩種例外之內；員工預支薪資的情形，本工具不代為判斷，請向簽證會計師確認。違反時，公司負責人（有限公司包括董事）要和借用人連帶負返還責任；公司因此受有損害時，負責人也要負賠償責任。設立登記前把股款轉給股東，或名為借款、其實是把股款轉回股東，分別見「發還」與「正常支出」兩則。</div></details><div class="tip-foot">匯款與查核前兩則的實際作法，請以簽證會計師說明為準。</div>'},
+  warn:{t:"查核完成不等於股款可以退回",b:"股東繳納的股款，不得在登記後把股款發還股東或任由股東收回；違反者，公司負責人有刑事責任，並應與股東連帶賠償公司或第三人的損害；經法院判決有罪確定後，主管機關會撤銷或廢止公司登記，但判決確定前已補正者除外。股款用於公司正常營運的支出，與發還股東是兩回事。",src:"公司法第 9 條"},
+  tip:{t:"實務提醒（法規要求與作法建議）",b:'<details class="tip-item"><summary><b>匯款</b>：建議由股東本人帳戶匯款，並保留匯款憑證。</summary><div class="tip-more">法規要求股款要能提出送存銀行的憑證（見上方重點）；由股東本人帳戶匯款是作法建議。</div></details><details class="tip-item"><summary><b>查核前</b>：建議會計師出具查核報告前，先不要動用股款。</summary><div class="tip-more">公司法第 7 條、第 9 條與查核簽證辦法沒有禁止查核前動用，但股款已動用時，要另附資金動用明細表說明用途（見上方重點）。</div></details><details class="tip-item"><summary><b>發還</b>：登記前抽回股款有刑事風險，登記後發還股東是法律禁止。</summary><div class="tip-more">股款是供公司營業使用的。登記後發還股東，是公司法第 9 條明文禁止（見上方警示）。登記前把股款匯回股東（不論在會計師查核之前或之後），如果股款只是暫時借來充數、其實並未真的繳足，卻以申請文件表明收足，已有地方法院刑事判決（臺灣臺北地方法院 114 年度簡字第 709 號、臺灣高雄地方法院 112 年度訴字第 460 號，兩則均為增資登記案件，屬個案見解）依同條「股東並未實際繳納，而以申請文件表明收足」處罰；後一則判決並引最高法院 111 年度台上字第 4476 號刑事判決指出，借來充作股款的時間長短不影響，所以即使已送件、尚未核准，也不要把股款抽回。登記後發還是法規禁止，登記前抽回是刑事風險，兩者都不是作法建議。</div></details><details class="tip-item"><summary><b>正常支出</b>：公司設立登記後，實際發生的薪資、代墊款可以支付（實務見解），但不要藉這些名義轉回股款。</summary><div class="tip-more">會計師出具查核報告，不代表公司已完成設立登記。設立登記前如動用股款支付設立所需費用，依第二則另附資金動用明細表說明用途；公司設立登記後，支付股東實際任職的薪資、歸還股東實際代墊的設立費用，屬正常營運支出（實務見解），要依實際發生留存憑證，與發還股款是兩回事；不要用薪資、代墊款或借款的名義把股款轉回股東。</div></details><details class="tip-item"><summary><b>借給股東</b>：公司設立登記後，公司的資金（不只股款）不得借給股東或任何人；條文列有兩種借給公司或行號的例外。</summary><div class="tip-more">公司法第 15 條條文列出的兩種例外：一是與公司有業務往來的公司或行號，二是有短期融通資金必要的公司或行號（另有金額上限）。借給個人的借款，包括以個人身分借款的股東或負責人，不在這兩種例外之內；員工預支薪資的情形，本工具不代為判斷，請向簽證會計師確認。違反時，公司負責人（有限公司包括董事）要和借用人連帶負返還責任；公司因此受有損害時，負責人也要負賠償責任。設立登記前把股款轉給股東，或名為借款、其實是把股款轉回股東，分別見「發還」與「正常支出」兩則。</div></details><div class="tip-foot">匯款與查核前兩則的實際作法，請以簽證會計師說明為準。</div>'},
   more:[],
   links:["lawCapital"]},
  {id:"s4", no:4, title:"會計師資本額查核簽證", nature:["official","法定程序"],
@@ -545,7 +581,7 @@ var STEPS = [
   points:[
    ["查核簽證文件可以在申請設立登記時一起送，或在設立登記後 30 日內補送。","公司法第 7 條第 1 項",""],
    ["30 日是文件補送的期限，不是資金可以晚點到位。","同上",""],
-   ["現行法規沒有「資本額很低就免簽證」的一般規定，不要依此省略。","公司法第 7 條、查核簽證辦法",""],
+   ["公司法第 7 條與查核簽證辦法沒有依資本額高低免除查核簽證的規定（辦法只對依證券交易法辦理的庫藏股減資免查核簽證，與設立無關），不要因資本額低而省略。","公司法第 7 條、查核簽證辦法",""],
    ["逾 30 日仍未補送，主管機關得命令解散公司；在命令解散前補送者，不在此限。","公司法第 10 條第 4 款",""]
   ],
   more:["會計師查核簽證費屬專業服務報價，見「費用參考」。"],
@@ -651,7 +687,7 @@ function stepPage(s){
   h+='<label class="done-toggle"><input type="checkbox" id="doneBox"'+(state.done[s.id]?" checked":"")+'> 我已完成這一步</label>';
   h+='<p class="done-note">勾選只是你自己的進度紀錄，不代表主管機關已核准；關閉或重新整理頁面後不會保留。</p></section>';
   if(s.points.length) h+='<section class="card"><h2>重點與依據</h2>'+pointsHtml(s.points)+'</section>';
-  if(s.no===1) h+='<div class="warn"><strong>'+esc(C00D_TITLE)+'</strong>在公司設立登記前，不得以公司名義經營業務或為其他法律行為，例如以「○○有限公司」名義簽約。違反者，行為人有刑事責任，並自負民事責任。<span class="src">'+esc(C00D_SRC)+'</span></div>';
+  if(s.no===1) h+='<div class="warn"><strong>'+esc(C00D_TITLE)+'</strong>在公司設立登記前，不得以公司名義經營業務或為其他法律行為，例如以「○○有限公司」名義簽約。違反者，行為人有刑事責任，並自負民事責任；同條並規定「行為人有二人以上者，連帶負民事責任，並由主管機關禁止其使用公司名稱」。<span class="src">'+esc(C00D_SRC)+'</span></div>';
   if(s.docs) h+='<section class="card"><h2>應附書表<span class="src">公司登記辦法附表三「公司設立」列</span></h2><p class="done-note" style="margin:0 0 10px">括號內註有條件者，依條件辦理；建物所有權人同意書在建物為公司自有、或改附租賃契約影本時免附；擔任董事者已在股東同意書同意時，免附董事願任同意書；股東為本國公司或經登記之外國公司者，免附股東身分證明文件；股東為無行為能力人或限制行為能力人時，股東同意書須由法定代理人代為出具或經其允許。</p><ol class="docs">'+s.docs.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ol><p class="done-note">個案另有目的事業主管機關或受理機關之追加要求時，以受理機關為準。</p>'+(s.formLinks?s.formLinks.map(function(g){return '<p class="done-note form-sub" style="margin:14px 0 6px;font-weight:700">'+esc(g[0])+'</p><div class="links">'+g[1].map(linkHtml).join("")+'</div>';}).join(""):'')+'</section>';
   if(s.warn) h+='<div class="warn"><strong>'+esc(s.warn.t)+'</strong>'+s.warn.b+(s.warn.src?'<span class="src">'+esc(s.warn.src)+'</span>':'')+'</div>';
   if(s.id==="s3") h+='<p class="sy-video-link"><span class="sy-video-label">影片</span><a href="https://youtu.be/RXprTYFu9SE?t=714" target="_blank" rel="noopener noreferrer">公司資本額怎麼設</a></p>'; /* 工具連到影片 V06：股款不得發還警示之後 */
@@ -694,7 +730,7 @@ function feePage(){
   h+='<section class="card"><span class="tier t2">官方通路之減收</span><table class="fee"><thead><tr><th>項目</th><th>電子方式申請</th><th>依據</th></tr></thead><tbody>';
   h+='<tr><td data-h="項目">公司名稱及所營事業預查</td><td data-h="電子方式申請">每件減收新臺幣 150 元</td><td data-h="依據">同準則第 2 條</td></tr>';
   h+='<tr><td data-h="項目">有限公司設立登記</td><td data-h="電子方式申請">每件減收新臺幣 300 元</td><td data-h="依據">同準則第 6 條</td></tr>';
-  h+='</tbody></table><div class="info"><strong>關於一站式網站上的「700 元」</strong>一站式收費表把「公司設立登記、網路傳輸」列為 700 元，這是規費為最低額 1,000 元時減收 300 元的結果。資本總額較高者，規費依上表公式計算，不是固定 700 元。</div></section>';
+  h+='</tbody></table></section>';
   h+='<section class="card"><span class="tier t3">專業服務／市場估計（非官方）</span><ul class="points"><li>會計師資本額查核簽證費：依簽證會計師報價。</li><li>委託代辦設立登記之服務費：依事務所報價。</li></ul><p class="done-note">這一層沒有官方標準，本工具不列金額，也不與官方規費加總。</p></section>';
   h+='<div class="links">'+linkHtml("lawFee")+'</div>';
   return h;
@@ -704,17 +740,17 @@ function afterPage(){
   var h='<div class="meta-row"><span class="step-badge">參考</span></div><h1 class="page-title" tabindex="-1">設立後提醒</h1><div class="title-brush" aria-hidden="true"></div>';
   h+='<section class="card"><p class="summary">以下是公司設立後、與設立直接相關的提醒，與上面七個設立步驟分開看。</p></section>';
   h+='<section class="card"><h2>設立後就要注意</h2>'+pointsHtml([
-    ["<b>勞動權益講習</b>：公司於申請設立登記後，就應參加勞動權益講習，不以已聘請員工為前提；完成時間沒有強制規定，但請儘速參加。","公司法第 387 條之 1",""],
-    ["講習不限定由負責人本人參加，完成後由開課單位回傳、自動註記（約需一個月作業時間）；依法沒有罰則。","商業發展署勞動權益講習 FAQ",""],
+    ["<b>勞動權益講習</b>：公司於申請設立登記後，就應參加勞動權益講習，不以已聘請員工為前提；完成時間沒有強制規定，但請儘速參加。","公司法第 387 條之 1、商業發展署勞動權益講習 FAQ",""],
+    ["講習不限定由負責人本人參加，完成後由開課單位回傳、自動註記（依商業發展署 FAQ，約需一個月作業時間）；依法沒有罰則。","商業發展署勞動權益講習 FAQ",""],
     ["<b>公司法第二十二條之一資料申報</b>：公司設立後 15 日內首次申報；資料有變動時，變動後 15 日內申報；每年 3 月 1 日至 3 月 31 日辦理年度申報（當年 1 月 1 日至 3 月 31 日已做變動申報者免辦）。","公司法第二十二條之一資料申報及管理辦法第 6 條",""],
     ["<b>延展開業登記</b>：設立後 6 個月內還不開始營業的，應在 6 個月期限內向主管機關申請延展開業登記，每次最長 1 年；未辦理者，主管機關得命令解散公司。","公司登記辦法第 3 條、公司法第 10 條第 1 款",""],
-    ["<b>負責人本人的健保投保單位</b>：請於設立後向健保署確認，不以是否僱用員工為前提。一站式網站說明，公司已完成設立而未僱用員工者，僅得成立健保投保單位。","全民健康保險法第 10、15 條、一站式網站",""]
+    ["<b>負責人本人的健保投保單位</b>：請於設立後向健保署確認，不以是否僱用員工為前提。","全民健康保險法第 10、15 條",""]
   ])+'<div class="links" style="margin-top:12px">'+linkHtml("aoc")+linkHtml("law22")+'</div></section>';
   h+='<section class="card"><h2>開始聘僱員工時</h2><p style="margin-bottom:10px">以下只在<b>開始僱用員工時</b>才需要處理，不是公司設立後自動發生的義務。各制度的門檻與申報時點不同，不能用同一個標準看。</p><div class="warn" style="margin:0 0 12px"><strong>勞保有 5 人門檻；就保、職保沒有人數門檻，僱用 1 人就要辦。</strong>下面各項的申報時點也不相同，請逐項看。</div>'+pointsHtml([
-    ["<b>勞工保險</b>：受僱於僱用 5 人以上公司之員工，應參加勞保；未滿 5 人者得參加。投保單位應於員工到職當日列表通知保險人；沒有在到職當日通知的，保險效力從通知的次日才開始。","勞工保險條例第 6、8、11 條",""],
+    ["<b>勞工保險</b>：受僱於僱用 5 人以上公司、年滿 15 歲以上 65 歲以下之員工，應參加勞保（未滿 15 歲經主管機關認定者，及原本已參加勞保、在職中超過 65 歲繼續工作的人，另有規定）；僱用未滿 5 人之公司，其員工得參加。僱用 5 人以上時已參加勞保的員工，公司之後減到 4 人以下，仍應繼續參加。已領取勞保老年給付後再受僱的人，不可以再參加勞保，但公司仍應為其辦理職業災害保險。投保單位應於員工到職當日列表通知保險人；沒有在到職當日通知的，勞保效力從通知的次日才開始。","勞工保險條例第 6、7、8、9、11、58 條、勞動部勞工職業災害保險常見問答（更新 112/02/23）",""],
     ["<b>就業保險</b>：年滿 15 歲以上、符合就保法定資格之本國籍等受僱勞工，應參加就保，沒有人數門檻。115 年 12 月 31 日以前並有 65 歲之年齡上限，116 年 1 月 1 日起刪除此上限，同條第 2 項不得參加之情形不變。原在職而因刪除上限始符合資格者，自 116 年 1 月 1 日起取得就保身分，不溯及原勞保生效日，作業方式請洽勞保局；其餘已申報勞保者，自勞保生效之日起取得就保身分；雇主未為員工申報參加勞保者（例如僱用未滿 5 人、未自願加保），仍應於到職當日申報參加就保。","就業保險法第 5 條第 1、2 項（116 年 1 月 1 日起依 115 年 12 月 2 日修正公布之條文）、第 6 條第 1、3 項",""],
     ["<b>職業災害保險</b>：沒有人數門檻，受僱於已依法辦理登記或設有稅籍之雇主，即應參加；到職當日辦理。員工在公司完成登記或設立稅籍前就到職的，於登記或設立稅籍的當日辦理。","勞工職業災害保險及保護法第 6、12 條",""],
-    ["<b>勞工退休金</b>：雇主應為適用勞動基準法之勞工按月提繳，不得低於每月工資 6%。退休金自到職之日起提繳；雇主應於到職之日起 7 日內列表通知勞保局。7 日是通知期限，不是提繳的寬限期。","勞工退休金條例第 7、14、16、18 條",""],
+    ["<b>勞工退休金</b>：以下是新僱用員工的一般情形。雇主應為適用勞動基準法之下列勞工按月提繳，不得低於每月工資 6%：本國籍勞工；與在臺設有戶籍之國民結婚並獲准居留在臺工作之外國人、大陸地區人民、香港或澳門居民（離婚或配偶死亡後依法得繼續居留工作者亦同）；取得永久居留之外國人；從事專業工作之外國專業人才（含外國特定專業人才，及從事專業工作之香港或澳門居民）。上列勞工的退休金，自到職之日起提繳；雇主應於到職之日起 7 日內列表通知勞保局。7 日是通知期限，不是提繳的寬限期。不在上列的人，雇主沒有依勞退新制強制提繳的義務。其他適用勞動基準法的外國籍勞工（例如藍領移工），依勞動基準法之退休金制度（舊制）辦理。從事專業工作之外國專業人才，115 年 1 月 1 日以後新到職的，不能選擇舊制；115 年 1 月 1 日前已受僱、而且仍在同一公司工作的，只有已在法定期限內以書面向雇主表明繼續適用舊制的人，才適用舊制，這個期限最晚到 115 年 6 月 30 日，已經屆滿。已適用勞退新制或已依法選定舊制的，維持原制度。沒有在期限內表明的，適用勞退新制，雇主應溯自 115 年 1 月 1 日起提繳（依勞動部勞工保險局 115/04/22 更新之作業說明）；其中 115 年 1 月 1 日以前已取得永久居留、當時選擇期限還沒過的，溯自取得永久居留許可之日起提繳。申報期限 115 年 7 月 15 日已過，還沒申報的請儘速向勞保局補辦。個別情形請向勞保局確認。自願提繳是另外一種情形：前述雇主應提繳的勞工，本人也可以另外自願提繳，不得高於每月工資 6%。受委任工作者與不適用勞動基準法的勞工，屬本國籍、前述配偶（含離婚或配偶死亡後依法得繼續居留工作者）、取得永久居留者，或前述從事專業工作之外國專業人才，得自願提繳，公司也可以為其提繳；公司提繳率與本人提繳率各不得高於 6%，自申報自願提繳之日開始提繳。實際從事勞動之雇主（例如負責人本人）不在強制提繳之列，具有前句所列身分者，得由本人自願提繳，提繳率不得高於 6%，公司不得為其提繳。","勞工退休金條例第 7、14、16、18 條、第 19 條第 2 項、外國專業人才延攬及僱用法第 4、24、30 條、行政院 114/11/18 院臺教字第1141030485號令（第 24、30 條自 115/01/01 施行）、勞動基準法第 55、56 條、勞動部勞工退休金常見問答（更新 115/05/22）、勞保局勞工退休金適用對象（更新 115/08/20）、勞保局外國（特定）專業人才提繳申報作業（更新 115/04/22）",""],
     ["<b>全民健康保險</b>：受僱者屬第一類被保險人，以雇主為投保單位；投保單位應於員工合於投保條件之日起三日內，向健保署辦理投保。","全民健康保險法第 7、10、15 條",""]
   ])+'</section>';
   h+='<div class="info"><strong>其他營運事項</strong>會計帳簿、營業稅申報等後續稅務事項，不在本工具範圍，請參考財政部稅務入口網。</div>';
@@ -724,9 +760,69 @@ function afterPage(){
 
 var SY_INTRO=null,SY_INTRO_P=null,SY_INTRO_N=null,SY_INTRO_W=null;
 function syIntro(first){var s=SY_INTRO||document.getElementById('toolIntro');if(!s)return;if(!SY_INTRO){SY_INTRO=s;SY_INTRO_P=s.parentNode;SY_INTRO_N=s.nextSibling;var w=s.previousSibling;SY_INTRO_W=(w&&w.nodeType===3&&!/\S/.test(w.nodeValue))?w:null;}if(first){if(!s.parentNode){if(SY_INTRO_W)SY_INTRO_P.insertBefore(SY_INTRO_W,SY_INTRO_N);SY_INTRO_P.insertBefore(s,SY_INTRO_N);}}else if(s.parentNode){if(SY_INTRO_W&&SY_INTRO_W.parentNode)SY_INTRO_W.parentNode.removeChild(SY_INTRO_W);s.parentNode.removeChild(s);}}
+/* 入口版精簡層 */
+var SITE='https://sytaxes.com/',EXT=' target="_blank" rel="noopener noreferrer"';
+function ltA(p,t){return '<a href="'+(p.indexOf('http')?SITE+p:p)+'"'+EXT+'>'+t+'</a>';}
+function ltSteps(a,h){return a&&a.length?'<h2 class="lt-h">'+(h||('接下來先做這'+'一兩三四'.charAt(a.length-1)+'件事'))+'</h2><ol class="lt-steps">'+a.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+(x[2]?'<br>'+x[2]:'')+'</li>';}).join('')+'</ol>':'';}
+function ltKeep(a){return a&&a.length?'<div class="lt-keep">'+a.map(function(x){return '<p><b>'+x[0]+'</b>'+x[1]+'</p>';}).join('')+'</div>':'';}
+function ltGo(h,p,art,artT,main,mainT){return '<div class="lt-go"><h2>'+h+'</h2><p>'+p+'</p><a class="lt-main" href="'+SITE+(main||'services/#setup')+'"'+EXT+'>'+(mainT||'了解公司設立服務')+'</a><div class="lt-sub">'+(art?ltA(art,'看文章：'+artT):'')+ltA('contact-us/','預約諮詢')+'</div></div>';}
+function ltFold(t,html){return '<details class="lt-more"><summary>'+t+'</summary><div>'+html+'</div></details>';}
+var INTRO="<p class=\"tool-intro-desc\">決定開有限公司之後，每一步要準備什麼、哪些地方要再確認？</p><p class=\"tool-intro-desc\">工具把設立程序拆成七個步驟，你可以：</p><ul class=\"tool-intro-list\"><li>逐步勾選進度</li><li>看出哪些地方需要再確認</li></ul><p class=\"tool-intro-desc\">勾選的是你自己的待辦清單，全部勾完不代表設立已完成。</p><p class=\"tool-intro-desc\">適合已經決定開有限公司、準備送件的人。</p>";
+var LT={
+s1:{row:'核准後名稱保留 6 個月。',lead:'先確認公司名稱和營業項目能不能用。核准只是暫時保留，公司還沒設立。',
+ do:[['選好名稱和營業項目','不知道要填哪些代碼，先查一下。',ltA('tools/business-items/','用營業項目查詢')],['上網送出預查','申請人必須是以後的股東。',ltA('https://onestop.nat.gov.tw/noss/','到一站式線上申請')],['預查核准後 6 個月內申請公司登記','來不及，可以在到期前申請延長 1 個月，限一次。']],
+ keep:[['需要許可的生意，先拿到許可再送件','查到是許可業務，要先有主管機關的許可文件，才能申請公司登記。'],['公司設立登記前，不能用公司名義做生意','例如用「○○有限公司」名義簽約。違反的人有刑事責任，也要自負民事責任。']]},
+s2:{row:'用來收股東的錢，條件各行不同。',lead:'開一個帳戶收股東的錢，之後給會計師查核。多數銀行是用「○○有限公司籌備處」的名義開戶（實務見解）。',
+ do:[['先打電話問銀行','要帶什麼文件、當天能不能拿到帳號，各行不同。'],['一起問清楚，以後怎麼轉成公司戶','第 7 步會用到。'],['留好存款證明','送金單、存摺或對帳單的影本。']]},
+s3:{row:'每一筆都要查得到來源。',lead:'股東照自己的出資額，把錢匯進帳戶。每一筆都要查得到來源和金額。',
+ do:[['從股東本人的帳戶匯款','這是作法建議（實務見解），匯款憑證要留著。'],['一次繳足','有限公司的資本總額不能分期繳。'],['會計師查完前，先不要動用','已經動用的，要另外附明細說明用途。']],
+ keep:[['這筆錢不能再退給股東','登記後把股款退給股東，或沒有真的繳足、卻用申請文件表示已經收足的，公司負責人都有刑事責任。'],['公司設立後，錢也不能借給股東','公司的資金不能借給股東或任何人，法律只列了兩種借給公司或行號的例外。']]},
+s4:{row:'資本額再小，也不能省這一步。',lead:'公司設立的資本額，要由會計師查核簽證。資本額再小，也不能省。',
+ do:[['先問好費用','由會計師報價，沒有官方標準。'],['把存款證明和股東繳款明細交給會計師','就是第 2、3 步留下的資料。'],['查核文件最晚登記後 30 日內補上','也可以和設立登記一起送。']],
+ keep:[['30 日是補文件，不是補錢','股款要先繳足。超過 30 日還沒補文件，主管機關可以命令公司解散；命令解散前補上的，不在此限。']]},
+s5:{row:'原則上章程訂好後 15 日內送件。',lead:'文件準備好，就可以送出公司設立登記。',
+ do:[['對照文件清單','共 11 項，有些符合條件就免附。'],['確認登記地址能不能用','先自己檢查一次。',ltA('tools/2-1/','用地址登記工具')],['上網送件','處理天數以受理機關公告為準。',ltA('https://onestop.nat.gov.tw/noss/','到一站式線上申請')]],
+ keep:[['原則上，章程訂好後 15 日內要送件','逾期，代表公司的負責人會被處罰。主管機關核准在特定日期登記的除外。']]},
+s6:{row:'通常會自動辦好，你要確認。',lead:'公司登記完成後，國稅局會依登記資料辦稅籍登記，一般不用另外申請。',
+ do:[['確認稅籍登記已經辦好','留意國稅局的通知。'],['準備負責人身分證明正本','國稅局需要時會請你出示。'],['第一次領統一發票前，先申請購票證','國稅局核定使用統一發票的公司才需要。']],
+ keep:[['有在網路上賣，15 日內還要補辦','從稅籍登記核准那天起 15 日內，向國稅局補報網域名稱、網路位址和賣家帳號。']]},
+s7:{row:'條件依各銀行規定。',lead:'想繼續用籌備處帳戶收付款，要向原來的銀行申請轉成公司名義的帳戶。',
+ do:[['送件前再問一次銀行','要什麼文件、什麼時候能辦、能不能核准，依各銀行規定。'],['看設立後要注意的事','有些事在設立後 15 日內就要做。','<button type="button" class="lt-link" data-view="9">看設立後提醒</button>']],
+ keep:[['帳戶轉好了，股款還是不能退給股東','登記後把股款退還或讓股東拿回去，是法律禁止的。要減少資本，另有減資的程序。']]},
+fee:{lead:'官方規費有固定標準；會計師和代辦的費用，要請事務所報價。',
+ fact:'<dl class="lt-fact"><div><dt>公司名稱預查</dt><dd><b>臨櫃或郵寄 300 元</b><span>線上申請減收 150 元。</span></dd></div><div><dt>有限公司設立登記</dt><dd><b>臨櫃或郵寄最低 1,000 元</b><span>資本總額每 4,000 元收 1 元，未達 1,000 元以 1,000 元計。線上申請減收 300 元。</span></dd></div><div><dt>會計師查核簽證、代辦服務</dt><dd><b>依事務所報價</b><span>沒有官方標準。</span></dd></div></dl>'},
+after:{lead:'公司設好後，有幾件事有時間限制。',
+ do:[['設立後 15 日內，完成公司法第 22 條之 1 的資料申報','之後資料有變動，也是 15 日內；每年 3 月原則上還要年度申報（當年 1 到 3 月已經做過變動申報的免報）。'],['儘快參加勞動權益講習','有沒有請員工都要參加。完成時間沒有強制規定，但請儘速參加（經濟部商業發展署問答）。'],['設立後 6 個月內開始營業','來不及，要在期限內申請延展開業登記，並確認已經辦妥；沒辦妥的，主管機關可以命令公司解散。']],
+ keep:[['請了第一位員工，到職當天就有保險要辦','就業保險和職業災害保險沒有人數門檻，請 1 人也要辦（就業保險另有身分條件）。勞保：年滿 15 歲以上 65 歲以下的員工，僱用 5 人以上的公司要參加，未滿 5 人的自願參加（其他年齡另有規定）；原本已參加、後來減到 4 人以下的，仍要繼續。已領取勞保老年給付後再受僱的人，不可以再參加勞保，但公司仍應為其辦理職業災害保險。健保和勞退的條件、時間不一樣，請看完整說明。']]}
+};
+var GO={start:['不想自己跑流程？','看看我們怎麼協助你把公司設好。'],s7:['想一次把公司設好？','看看我們怎麼協助你完成這些步驟。'],fee:['想知道全部交給事務所要多少？','看看設立服務包含哪些項目。'],after:['想一次把公司設好？','看看我們怎麼協助你完成這些步驟。']};
+function ltCta(id){var g=GO[id];return g?ltGo(g[0],g[1],'company-setup-checklist/','公司設立流程'):'<p class="lt-light">不想自己跑？'+ltA('services/#setup','了解公司設立服務')+'</p>';}
+function ltHead(id,label){return '<h1 class="page-title lt-t" tabindex="-1">'+label+'</h1><p class="lt-lead">'+LT[id].lead+'</p>';}
+function demote(h){return h.replace(/<h1 class="page-title"[^>]*>(.*?)<\/h1>/,'<p class="lt-orig" style="font-weight:700">$1</p>');}
+function litePage(v,html){
+ var c=LT[v.id],s=v.step,out='';
+ if(!s){return ltHead(v.id,v.id==='fee'?'開有限公司要多少錢？':'公司設好後，還要做什麼？')+(c.fact||'')+ltSteps(c.do,'接下來先做這三件事')+ltKeep(c.keep)+ltCta(v.id)+ltFold('完整說明與法規依據',demote(html));}
+ var box=document.createElement('div');box.innerHTML=html;
+ var tg=box.querySelector('.done-toggle').outerHTML,nt=box.querySelector('.done-toggle+.done-note').outerHTML;
+ box.querySelector('.done-toggle').remove();box.querySelector('.card .done-note').remove();
+ var rm=box.querySelector('.remind'),rh='';if(rm&&state.cash){rh=rm.outerHTML;rm.remove();}else if(rm)rh='<p class="lt-one">有股東不是用現金出資的，這一步的做法或查核文件會不一樣，請先問簽證會計師。</p>';
+ var dc=box.querySelector('ol.docs'),dh='';if(dc){dc=dc.closest('.card');dh=dc.outerHTML;dc.remove();}
+ out='<div class="meta-row"><span class="step-badge">第 '+s.no+' 步，共 7 步</span></div>'+ltHead(v.id,esc(s.title))+rh+ltSteps(c.do,'這一步要做的事')+ltKeep(c.keep)+
+ (dh?ltFold('要準備的文件（11 項）',dh):'')+ltFold('完整說明與法規依據',demote(box.innerHTML))+'<div class="lt-done">'+tg+nt+'</div>'+ltCta(v.id);
+ return out;
+}
+function liteStart(html){
+ var box=document.createElement('div');box.innerHTML=html;
+ var cash=box.querySelector('.cash-q'),cb=box.querySelector('#cashBox'),l11=box.querySelector('.start-link'),act=box.querySelector('.start-act');
+ var ch=cash.outerHTML+(cb?cb.outerHTML:''),lh=l11.outerHTML;cash.remove();if(cb)cb.remove();l11.remove();act.remove();
+ function row(i,n,t,d){return '<li><button type="button" class="lt-row" data-view="'+i+'"><i>'+n+'</i><span><b>'+t+'</b>'+d+'</span><em aria-hidden="true">→</em></button></li>';}
+ return '<ul class="lt-list">'+STEPS.map(function(s,i){return row(i+1,s.no,esc(s.title),LT[s.id].row);}).join('')+
+ row(8,'費','要多少錢','官方規費：臨櫃或郵寄申請，名稱預查 300 元、設立登記最低 1,000 元；線上申請較便宜。會計師和代辦費另外報價。')+row(9,'後','設好後要注意什麼','有些事設立後 15 日內就要做。')+'</ul>'+
+ lh+ltCta('start')+'<details class="lt-more"'+(state.cash?' open':'')+'><summary>有股東不是用現金出資？</summary><div>'+ch+'</div></details>'+ltFold('完整說明與使用前提醒',INTRO+box.innerHTML);
+}
 function render(){
   var v=VIEWS[state.view]; var h='<div class="page">';
-  if(v.id==="start") h+=startPage(); else if(v.id==="fee") h+=feePage(); else if(v.id==="after") h+=afterPage(); else h+=stepPage(v.step);
+  if(v.id==="start") h+=liteStart(startPage()); else h+=litePage(v,v.id==="fee"?feePage():v.id==="after"?afterPage():stepPage(v.step));
   h+='<nav class="bottom-nav" aria-label="上一頁與下一頁"><button type="button" class="nav-action" id="prevBtn"'+(state.view===0?" disabled":"")+'><span aria-hidden="true">←</span> 上一頁</button><button type="button" class="nav-action primary" id="nextBtn"'+(state.view===VIEWS.length-1?" disabled":"")+'>下一頁 <span aria-hidden="true">→</span></button></nav>';
   h+='</div>';
   document.getElementById("app").innerHTML=h;
@@ -787,5 +883,39 @@ render();
   each(run);
 })();
 </script>
-</body>
+<!--lt-seg--><style>.lt-gap{display:block;height:.55em;font-size:inherit}</style><script>
+/* 入口版：字多的段落分段顯示，文字不變 */
+(function(){
+var SEL='p,li,dd,dd>span,dd>em,h3.concl,.result-lead,.eligibility-note,.warnbox,.note,.hint';
+var OFF='button,label,summary,footer,nav,svg,.sy-foot,.lt-row';
+function inl(n){return n.nodeType===1&&/^inline/.test(getComputedStyle(n).display);}
+function vis(n){return n.nodeType===3?n.data:n.nodeType===1&&getComputedStyle(n).display!=='none'?[].map.call(n.childNodes,vis).join(''):'';}
+function len(s){return s.replace(/\s/g,'').length;}
+function run(ns){
+  var all=ns.map(function(n){return n.nodeType===3||inl(n)?vis(n):'';}),tot=len(all.join(''));
+  if(tot<45)return;
+  /* 先找每句長度，單句逾 50 字才在分號處再分 */
+  var whole=all.join(''),dep=0,cut=[],st=0,semi=[],i,c;
+  function end(k){if(len(whole.slice(st,k))>50)semi.forEach(function(x){cut.push(x);});cut.push(k);st=k;semi=[];}
+  for(i=0;i<whole.length;i++){c=whole[i];if('（「『'.indexOf(c)>-1)dep++;else if('）」』'.indexOf(c)>-1)dep=Math.max(0,dep-1);
+    else if(!dep&&c==='。')end(i+1);else if(!dep&&c==='；')semi.push(i+1);}
+  if(st<whole.length)end(whole.length);
+  var last=0,use=[];
+  cut.forEach(function(k){if(len(whole.slice(last,k))>=7&&len(whole.slice(k))>=8){use.push(k);last=k;}});
+  var pos=0,jobs=[];
+  ns.forEach(function(n,j){var L=all[j].length;if(n.nodeType===3)use.forEach(function(k){if(k>pos&&k<=pos+L)jobs.push([n,k-pos]);});pos+=L;});
+  jobs.reverse().forEach(function(x){var n=x[0],g=document.createElement('span');g.className='lt-gap';g.setAttribute('aria-hidden','true');
+    n.parentNode.insertBefore(g,x[1]<n.data.length?n.splitText(x[1]):n.nextSibling);});
+}
+function one(e){
+  if(e.closest(OFF)||e.querySelector(':scope>.lt-gap')||len(e.textContent)<45||/flex|grid/.test(getComputedStyle(e).display))return;
+  var g=[],G=[];[].forEach.call(e.childNodes,function(n){if(n.nodeType===3||inl(n)&&n.tagName!=='BR')g.push(n);else if(n.nodeType===1&&getComputedStyle(n).display!=='none'||n.tagName==='BR'){G.push(g);g=[];}});
+  G.push(g);G.forEach(function(x){if(x.length)run(x);});
+}
+var ob=new MutationObserver(go);
+function go(){document.querySelectorAll(SEL).forEach(one);ob.takeRecords();}
+go();ob.observe(document.body,{childList:true,subtree:true,characterData:true});
+document.addEventListener('toggle',go,true);
+})();
+</script><!--/lt-seg--></body>
 </html>
